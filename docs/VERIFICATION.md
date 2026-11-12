@@ -51,6 +51,12 @@ git ls-files --cached
 
 GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not accessible by integration`으로 거부됐다. 이 요청으로 remote commit은 생성되지 않았다. 계정 read 연결과 Contents write 권한이 다름을 확인했다. 동일한 사용자 승인 범위에서 로컬 Git의 기존 인증으로 push 가능한지 별도로 확인하며, 결과를 최종 보고한다.
 
+- 로컬 최초 commit: `a739f0c` (`docs: complete PLAN B FACTORY Phase 0 architecture and development blueprint`),36파일.
+- `git -c credential.interactive=never push -u origin main`: exit1, `Cannot prompt because user interactivity has been disabled` / `unable to get password from user`. 사용자 인증을 대신하거나 credential을 추출하지 않았다.
+- 브라우저 대안도 확인했으나 현재 Chrome 창은 minimized 상태로 관찰 실패, 재개방 후에도 같은 오류. browser의 로그인 여부나 write 권한은 확인하지 못했다. UI를 통해 remote를 변경하지 않았다.
+- **원격 게시 미완료**. 계정/저장소 쓰기 권한을 재연결하거나 PC Git 인증을 완료하면 기존 origin의 main으로 push한다. push 권한은 이미 사용자가 승인했으며 추가 작업 승인 문제가 아니라 인증/접근 권한 문제다.
+- 최종 로컬 문서 상태를 별도 후속 commit으로 보존한다. 최종 SHA는 `git log -1`과 작업 보고가 기준이다.
+
 ## 5. 현재 미검증/미실행
 
 - Pydantic/DDL 실제 구현, DB schema 설치/transaction/fence race, runtime service startup.

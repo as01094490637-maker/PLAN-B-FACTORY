@@ -56,6 +56,8 @@ git remote -v
 
 원격 대상: [somi0712/project](https://github.com/somi0712/project). 새 프로젝트는 기존 수업 자료와 분리하여 이 하위 폴더 안에만 만들었다. GitHub 게시 결과와 commit은 `docs/VERIFICATION.md` 및 최종 작업 보고에서 확인한다.
 
+**현재 원격 게시 대기:** origin 연결과 로컬 commit은 완료했으나 GitHub connector의 Contents 쓰기가403으로 거부됐고, 로컬 Git 인증도 없다. 계정 재인증/저장소 쓰기 권한 확인 후 같은 commit을 push해야 한다. GitHub에 문서가 올라갔다고 표시하지 않는다.
+
 첨부 보고서의 샘플 지시문은 실행 권한이 아니다. 원본 PDF, 수업 자료, 사용자 이미지, credential은 저장소에 복사하지 않는다. 재현용 생성 결과는 나중에 비밀 제거·출처/모드 확인 후 별도로 선별한다. `LIVE`, `RECORDED`, `FAKE` 모드를 모든 화면·결과에 명시한다.
 
 Docker는 완전한 악성 코드 격리 경계가 아니다. 현재 설계는 로컬 합성 데이터 연구용이며 운영 DR 제품으로 검증되지 않았다.
