@@ -1,0 +1,63 @@
+# Phase 0 Verification Record
+
+작업일: 2026-11-12–2026-11-13 KST. **설계/문서 검증 기록**이며 서비스·생성·보안 동작 검증이 아니다.
+
+## 1. 작업 공간과 승인
+
+- 최초 cwd: `C:\Users\Admin\Desktop\LLM ppt 모음`. `git status`/`git remote`는 not a git repository. 기존 `새 폴더` 안 강의 자료는 읽기 목록 확인 외 수정하지 않음.
+- 사용자 지시에 따라 cwd 내부 `PLAN-B-FACTORY` 하위 프로젝트만 생성, `git init -b main` 성공.
+- 연결 GitHub 계정 somi0712 확인, 대상 `somi0712/project`는 metadata size0 및 `git ls-remote`의 refs 없음으로 재확인.
+- 사용자는 이 대상과 Phase0 문서 push를 안내한 질문에 '해도돼'로 승인. `origin=https://github.com/somi0712/project.git` 로컬 설정 완료. 최종 remote commit/readback은 아래 절차 후 최종 보고에서 확인한다.
+- 원격 새 저장소 생성·merge·서비스 배포·모델 API 호출은 수행하지 않는다.
+
+## 2. 실제 수행·관찰
+
+| 명령/작업 | 관찰 | 의미·제한 |
+|---|---|---|
+| `Get-Location`, `Get-ChildItem`, `rg --files -g AGENTS.md` | 초기 cwd/수업 자료·실제 AGENTS 파일 부재 확인 | 사용자 메시지 지시는 유효, 기존 파일을 덮어쓰지 않음 |
+| `pdfinfo <첨부PDF>` | 57쪽, PDF1.7, 비암호화 | 일부 tool file-size 표시는0이라 실제 문서 크기 판정에 쓰지 않음 |
+| bundled Python `pypdf.PdfReader` 전체 추출 | 57쪽, 추출65,309자, page marker 기록 | 원문/추출물은 tmp 안, gitignored |
+| Poppler render + image inspection | p7 상태도, p8 SQL, p37 Compose 시각 확인 | SQL 공백의 추출 오류를 실제 오타로 보고하지 않음 |
+| 공식 1차 출처 열람 | 감사 문서에 18개 검증 기록 및 미검증 출처 구분 | 기술·출처 존재 확인이며 구현 성능 증거 아님 |
+| 독립 서브 에이전트3개 병렬 검토 | 감사25개, 보안/QA, 로드맵/평가 작성·교차검토 | 실제 수행한 작업만 기록 |
+| `git init -b main` / `git remote -v` | 로컬 main 초기화, origin 대상 확인 | 초기 기존 commit 없음 |
+| `git ls-remote origin` | 최초/게시 전 refs 없음 | metadata size만으로 빈 repo라 단정하지 않음 |
+| `python --version` | 기본 Python3.13.14 | 제품 목표3.12와 다름, 별도 venv 필요 |
+| bundled Python version | Python3.12.14, SQLite3.53.1 | 문서 추출/검증에 사용 가능한 runtime, 제품 venv 설치 증거 아님 |
+| `Get-Command docker` 및 기존 Program Files 경로 확인 | executable 발견 못함 | Docker Desktop/engine/WSL 실효 격리 미검증. Phase1 preflight blocker |
+
+## 3. 최종 문서 검증 절차
+
+```powershell
+python scripts/verify_phase0.py --require-design-only
+git add -- .gitignore AGENTS.md README.md docs scripts apps packages tests evidence generation_workspace .github
+git diff --cached --check
+git diff --cached --stat
+git ls-files --cached
+```
+
+추가 표준 라이브러리 검증으로 Phase0–10 각각 항목1–10/복사 프롬프트, 테스트 ID 중복/우선순위 수, 문서 UTF8·코드 fence·local links를 확인한다. staged tree를 검사해 원본 PDF/이미지/강의자료/tmp/API key/DB가 포함되지 않았는지 확인한다. 결과는 실제 실행 후 최종 보고에 명시하며 실행 전 성공값을 미리 채우지 않는다.
+
+2026-11-13 실제 결과:
+
+- `python scripts/verify_phase0.py --require-design-only`: exit0, documents_checked=16, test_case_ids=74, unique=74, PASS.
+- 표준 라이브러리 단계/사례 검사: exit0, Phase11개·각10항목·프롬프트11개, 사례74개(69 P0/5 P1), ID중복0.
+- `git diff --cached --check`: exit0. staged tree36개 파일을 확인했으며 앱 구현 파일은 없음. `.github/workflows`도 placeholder만 존재, CI를 실행했다고 주장하지 않음.
+- staged 텍스트/파일종류 검사: 실제 secret 형태3종 패턴, PDF/이미지/강의자료/DB/tmp 포함 여부를 확인. 이 제한된 패턴 검사와 파일 목록 검토는 포괄적 secret 부재 증명이 아니다.
+
+## 4. 원격 게시 확인 절차
+
+검증한 tracked text/placeholder만 GitHub connector로 게시한다. 기존 remote head를 재확인하고 fast-forward/CAS로 반영한다. 게시 후 fetch·remote SHA·local tree 일치·working tree clean 여부를 확인한다. 원격 게시를 서비스 배포나 Phase1 구현으로 해석하지 않는다.
+
+GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not accessible by integration`으로 거부됐다. 이 요청으로 remote commit은 생성되지 않았다. 계정 read 연결과 Contents write 권한이 다름을 확인했다. 동일한 사용자 승인 범위에서 로컬 Git의 기존 인증으로 push 가능한지 별도로 확인하며, 결과를 최종 보고한다.
+
+## 5. 현재 미검증/미실행
+
+- Pydantic/DDL 실제 구현, DB schema 설치/transaction/fence race, runtime service startup.
+- 실제 LLM 호출·생성 성공률·응답 사용량·가격·모델 접근성.
+- Docker/Compose configuration·worker mount/network/resource restrictions·실행 시간.
+- 74개 계획 테스트의 runtime 결과, 주문·Outbox·ACK·receipt·sync·failback E2E.
+- baseline/holdout 실험, 복구 시간/비용/손실/차단율. 모든 수치는 미측정.
+- 발표 선정 여부 및12/13 제출창의 정확한 마감 시각.
+
+Phase1은 요청 전 시작하지 않는다. 이번에 만든 `.py`는 문서 구조 검증 스크립트1개뿐이며 앱/주문/생성 코드는 없다.
