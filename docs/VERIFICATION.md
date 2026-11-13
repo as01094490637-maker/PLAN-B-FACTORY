@@ -72,7 +72,16 @@ GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not acce
 - GitHub API 응답: `created=true`, `full_name=as01094490637-maker/PLAN-B-FACTORY`, `private=false`, default branch main. README/license 자동 생성 없이 빈 저장소 생성 성공.
 - `git remote set-url origin https://github.com/as01094490637-maker/PLAN-B-FACTORY.git` 완료. 새 origin의 `git ls-remote`에서 초기 refs 없음 확인.
 - 게시 전 독립 read-only 검토:36개 tracked 파일(문서16·문서검증 스크립트1·gitignore1·빈 placeholder18), 원본 PDF/이미지/강의자료/DB/credential/앱 구현 없음, 문서 검사 PASS.
-- push와 최종 remote SHA 대조는 실제 실행 후 아래에 기록한다. 이번 승인은 Phase0 게시이며 Phase1 구현 승인으로 확장하지 않는다.
+- 이번 승인은 Phase0 게시이며 Phase1 구현 승인으로 확장하지 않는다.
+
+게시 성공·실제 검증:
+
+- `git -c credential.interactive=never push -u origin main`: exit0, 새 main 생성 및 origin/main upstream 설정.
+- `git fetch origin main`: exit0.
+- 첫 게시 검증에서 `git rev-parse HEAD`, `git rev-parse origin/main`, `git ls-remote origin refs/heads/main` 모두 `33f4ba02708177b8a277631d592e1eb339631b4d`로 일치했다.
+- `git diff --exit-code HEAD origin/main`: exit0, 원격 내용과 로컬 내용 일치. `git status --short --branch`는 변경 파일 없는 `main...origin/main`.
+- 저장소: https://github.com/as01094490637-maker/PLAN-B-FACTORY (public). 기존 sch-gradai/korea-lead/somi0712/project의 내용을 변경하지 않았다.
+- 이 게시 결과를 기록한 후속 문서 commit도 같은 main에 push하고 다시 fetch/SHA/working-tree 검증한다. 최종 commit SHA는 Git 이력과 최종 작업 보고가 기준이다.
 
 ## 5. 현재 미검증/미실행
 

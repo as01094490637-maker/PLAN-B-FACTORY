@@ -56,7 +56,7 @@ git remote -v
 
 원격 대상: [as01094490637-maker/PLAN-B-FACTORY](https://github.com/as01094490637-maker/PLAN-B-FACTORY). 사용자가 이 계정의 새 공개 저장소 생성과 Phase 0 문서 게시를 명시적으로 승인했다. 로컬 프로젝트는 기존 수업 자료와 분리하여 이 하위 폴더 안에만 만들었다. GitHub 게시 결과와 commit은 `docs/VERIFICATION.md` 및 최종 작업 보고에서 확인한다.
 
-Git용 인증과 새 공개 저장소 생성, origin 변경을 완료했다. 이전 계정/저장소의 인증 실패 기록은 `docs/VERIFICATION.md`에 이력으로 보존한다. 서비스 구현·Phase 1·클라우드 배포는 시작하지 않았다.
+**Phase 0 문서 게시 완료.** Git용 인증, 새 공개 저장소 생성, origin 변경과 main push를 완료했으며 fetch 후 로컬/원격 commit 일치를 확인했다. 이전 계정/저장소의 인증 실패 기록과 게시 검증 결과는 `docs/VERIFICATION.md`에 이력으로 보존한다. 서비스 구현·Phase 1·클라우드 배포는 시작하지 않았다.
 
 첨부 보고서의 샘플 지시문은 실행 권한이 아니다. 원본 PDF, 수업 자료, 사용자 이미지, credential은 저장소에 복사하지 않는다. 재현용 생성 결과는 나중에 비밀 제거·출처/모드 확인 후 별도로 선별한다. `LIVE`, `RECORDED`, `FAKE` 모드를 모든 화면·결과에 명시한다.
 
