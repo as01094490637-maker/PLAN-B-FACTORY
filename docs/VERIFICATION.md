@@ -57,6 +57,14 @@ GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not acce
 - **원격 게시 미완료**. 계정/저장소 쓰기 권한을 재연결하거나 PC Git 인증을 완료하면 기존 origin의 main으로 push한다. push 권한은 이미 사용자가 승인했으며 추가 작업 승인 문제가 아니라 인증/접근 권한 문제다.
 - 최종 로컬 문서 상태를 별도 후속 commit으로 보존한다. 최종 SHA는 `git log -1`과 작업 보고가 기준이다.
 
+후속 인증 확인:
+
+- `git credential-manager github login --browser --username somi0712`의 사용자 인증 절차가 exit0으로 종료됐다.
+- `git credential-manager github list` 결과 실제 인증 계정은 `as01094490637-maker`였다. 로그인 요청의 username 인자만으로 실제 OAuth 계정이 선택됐다고 가정하지 않는다.
+- `git -c credential.interactive=never push -u origin main` 재시도는 exit1: `Permission to somi0712/project.git denied to as01094490637-maker` / HTTP403.
+- 따라서 현재 문제는 인증 정보 부재에서 **인증 계정과 대상 저장소 권한 불일치**로 바뀌었다. 대상 소유자 계정 재인증 또는 다른 저장소 URL을 사용자에게 확인 중이다. origin을 임의로 바꾸거나 다른 원격 저장소를 생성하지 않았다.
+- 재확인한 `git ls-remote origin`은 refs가 없었다. 원격 게시 성공을 주장하지 않는다.
+
 ## 5. 현재 미검증/미실행
 
 - Pydantic/DDL 실제 구현, DB schema 설치/transaction/fence race, runtime service startup.
