@@ -22,12 +22,13 @@
 | 016 | A/B 개발 예시와 E1/E2/E3 holdout 분리, 9→30 fresh runs | 공개 예시를 unseen이라고 부르거나 seed로 모델 결정성 주장 금지 | 예산 부족 시 실패/표본한계를 투명하게 축소 보고 |
 | 017 | SQL audit+hash chain, 서명 공증 주장 없음 | Prometheus/Temporal/Redis는 P0 불필요; local admin 변조 방지는 별도 infra 필요 | 다중 사용자 운영 요구 시 |
 | 018 | Phase0 문서/빈 폴더/문서검증만 작성 | 보고서 Phase0 scaffold의 runnable compose/API를 이번에 구현하지 않음 | 사용자가 Phase1 명시 요청할 때 |
-| 019 | 기존 공개 `somi0712/project`에 Phase0 문서만 게시 | 계정 연결과 repository remote를 혼동하지 않음. 사용자 '해도돼' 답변은 앞서 안내한 이 대상·문서 push 승인으로 적용 | 저장소 이동·비공개 전환·새 repo는 새 명시 지시 |
+| 019 (025로 대체) | 최초 대상은 기존 공개 `somi0712/project` | 인증 계정의 쓰기 권한이 없어 게시 실패. 최초 대상·승인 이력만 보존 | 현재 대상은 ADR025 참조 |
 | 020 | 미래 모델 ID·가격은 설정/실측 capability probe 후 freeze | 최신 모델명/단가 추정으로 설계 고정 금지; API credentials 요구는 Phase4 opt-in 시 | account 모델 접근·budget 확인 시 |
 | 021 | PG host loopback5433, frozen candidate 단일 ro bind, runner VERIFY/SERVE guard 구분 | port 없음+host접속/ro root에 사후copy/검증전 verified 요구의 실행 불가능성 교정 | Phase1/5 smoke로 실제 확인 |
 | 022 | gateway typed WorkflowCommand가 state/approval/audit의 원자 저장 주체 | control 별도 SQLite나 무정의 내부수정은 단일 transaction 가정과 충돌 | 다중 control writer 요구 시 |
 | 023 | read-only primary intent resolver, actual payload digest 재계산, receipt ref mapping | 재시도 없는 UNKNOWN_COMMIT/저장 digest 유지 변조/원본 ref 변경 사례를 놓치지 않음 | Phase7 failure tests로 검증 |
 | 024 | 생성 job600초와 failback job60초 분리, 승인에 verification report hash 포함 | 운영자 대기 후 원본 run deadline 소진/검사보고 바꿔치기 방지 | 실제 처리량·비용 측정 후 versioned tuning |
+| 025 | 공개 `as01094490637-maker/PLAN-B-FACTORY`를 새로 만들고 Phase0 문서만 게시 | 사용자가 인증 계정으로 대상 변경 후 새 공개 저장소 생성·게시를 명시 승인. 기존 sch-gradai/korea-lead의 내용은 변경하지 않음 | Phase1 구현·서비스 배포·다른 원격 변경은 승인 범위에 포함되지 않음 |
 
 ## 기술 위험과 마감 절충
 

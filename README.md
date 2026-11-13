@@ -54,9 +54,9 @@ git remote -v
 
 ## GitHub와 자료 취급
 
-원격 대상: [somi0712/project](https://github.com/somi0712/project). 새 프로젝트는 기존 수업 자료와 분리하여 이 하위 폴더 안에만 만들었다. GitHub 게시 결과와 commit은 `docs/VERIFICATION.md` 및 최종 작업 보고에서 확인한다.
+원격 대상: [as01094490637-maker/PLAN-B-FACTORY](https://github.com/as01094490637-maker/PLAN-B-FACTORY). 사용자가 이 계정의 새 공개 저장소 생성과 Phase 0 문서 게시를 명시적으로 승인했다. 로컬 프로젝트는 기존 수업 자료와 분리하여 이 하위 폴더 안에만 만들었다. GitHub 게시 결과와 commit은 `docs/VERIFICATION.md` 및 최종 작업 보고에서 확인한다.
 
-**현재 원격 게시 대기:** origin 연결과 로컬 commit은 완료했다. GitHub connector의 Contents 쓰기는403으로 거부됐다. 로컬 Git 인증은 이후 완료했지만 인증 계정 `as01094490637-maker`에 대상 `somi0712/project`의 쓰기 권한이 없어 push가403으로 거부됐다. 대상 계정 인증 또는 사용자가 지정한 다른 저장소 확인 후 push해야 한다. GitHub에 문서가 올라갔다고 표시하지 않는다.
+Git용 인증과 새 공개 저장소 생성, origin 변경을 완료했다. 이전 계정/저장소의 인증 실패 기록은 `docs/VERIFICATION.md`에 이력으로 보존한다. 서비스 구현·Phase 1·클라우드 배포는 시작하지 않았다.
 
 첨부 보고서의 샘플 지시문은 실행 권한이 아니다. 원본 PDF, 수업 자료, 사용자 이미지, credential은 저장소에 복사하지 않는다. 재현용 생성 결과는 나중에 비밀 제거·출처/모드 확인 후 별도로 선별한다. `LIVE`, `RECORDED`, `FAKE` 모드를 모든 화면·결과에 명시한다.
 

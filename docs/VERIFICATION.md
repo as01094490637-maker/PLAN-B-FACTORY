@@ -8,7 +8,7 @@
 - 사용자 지시에 따라 cwd 내부 `PLAN-B-FACTORY` 하위 프로젝트만 생성, `git init -b main` 성공.
 - 연결 GitHub 계정 somi0712 확인, 대상 `somi0712/project`는 metadata size0 및 `git ls-remote`의 refs 없음으로 재확인.
 - 사용자는 이 대상과 Phase0 문서 push를 안내한 질문에 '해도돼'로 승인. `origin=https://github.com/somi0712/project.git` 로컬 설정 완료. 최종 remote commit/readback은 아래 절차 후 최종 보고에서 확인한다.
-- 원격 새 저장소 생성·merge·서비스 배포·모델 API 호출은 수행하지 않는다.
+- 초기에는 새 저장소 생성 승인이 없어 원격 생성하지 않았다. 이후 사용자의 명시적 승인에 따른 새 대상/생성 기록은 아래 §4에 추가했다. merge·서비스 배포·모델 API 호출은 수행하지 않았다.
 
 ## 2. 실제 수행·관찰
 
@@ -54,7 +54,7 @@ GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not acce
 - 로컬 최초 commit: `a739f0c` (`docs: complete PLAN B FACTORY Phase 0 architecture and development blueprint`),36파일.
 - `git -c credential.interactive=never push -u origin main`: exit1, `Cannot prompt because user interactivity has been disabled` / `unable to get password from user`. 사용자 인증을 대신하거나 credential을 추출하지 않았다.
 - 브라우저 대안도 확인했으나 현재 Chrome 창은 minimized 상태로 관찰 실패, 재개방 후에도 같은 오류. browser의 로그인 여부나 write 권한은 확인하지 못했다. UI를 통해 remote를 변경하지 않았다.
-- **원격 게시 미완료**. 계정/저장소 쓰기 권한을 재연결하거나 PC Git 인증을 완료하면 기존 origin의 main으로 push한다. push 권한은 이미 사용자가 승인했으며 추가 작업 승인 문제가 아니라 인증/접근 권한 문제다.
+- **당시 상태: 원격 게시 미완료**. 해당 대상의 권한 문제를 기록했으며, 이후 아래 명시적 승인으로 대상 저장소를 변경했다.
 - 최종 로컬 문서 상태를 별도 후속 commit으로 보존한다. 최종 SHA는 `git log -1`과 작업 보고가 기준이다.
 
 후속 인증 확인:
@@ -62,8 +62,17 @@ GitHub connector의 README 초기 게시 요청은 실제 `403 Resource not acce
 - `git credential-manager github login --browser --username somi0712`의 사용자 인증 절차가 exit0으로 종료됐다.
 - `git credential-manager github list` 결과 실제 인증 계정은 `as01094490637-maker`였다. 로그인 요청의 username 인자만으로 실제 OAuth 계정이 선택됐다고 가정하지 않는다.
 - `git -c credential.interactive=never push -u origin main` 재시도는 exit1: `Permission to somi0712/project.git denied to as01094490637-maker` / HTTP403.
-- 따라서 현재 문제는 인증 정보 부재에서 **인증 계정과 대상 저장소 권한 불일치**로 바뀌었다. 대상 소유자 계정 재인증 또는 다른 저장소 URL을 사용자에게 확인 중이다. origin을 임의로 바꾸거나 다른 원격 저장소를 생성하지 않았다.
+- 이 시점의 문제는 인증 정보 부재에서 **인증 계정과 대상 저장소 권한 불일치**로 바뀌었다. 이 상태에서 사용자에게 대상 변경을 확인했으며 명시적 승인 전에는 origin 변경·새 저장소 생성을 하지 않았다.
 - 재확인한 `git ls-remote origin`은 refs가 없었다. 원격 게시 성공을 주장하지 않는다.
+
+새 대상에 대한 명시적 승인·생성:
+
+- 사용자가 `as01094490637-maker` 계정으로 대상 변경을 선택하고, 이어서 **새 공개 저장소 PLAN-B-FACTORY 생성 및 게시 승인**을 명시했다.
+- 연결된 GitHub connector에는 저장소 생성 기능이 없어, 기존 Git Credential Manager 인증을 GitHub 공식 API 요청에만 사용했다. credential을 파일·로그·모델 입력·원격 저장소에 출력하지 않았다.
+- GitHub API 응답: `created=true`, `full_name=as01094490637-maker/PLAN-B-FACTORY`, `private=false`, default branch main. README/license 자동 생성 없이 빈 저장소 생성 성공.
+- `git remote set-url origin https://github.com/as01094490637-maker/PLAN-B-FACTORY.git` 완료. 새 origin의 `git ls-remote`에서 초기 refs 없음 확인.
+- 게시 전 독립 read-only 검토:36개 tracked 파일(문서16·문서검증 스크립트1·gitignore1·빈 placeholder18), 원본 PDF/이미지/강의자료/DB/credential/앱 구현 없음, 문서 검사 PASS.
+- push와 최종 remote SHA 대조는 실제 실행 후 아래에 기록한다. 이번 승인은 Phase0 게시이며 Phase1 구현 승인으로 확장하지 않는다.
 
 ## 5. 현재 미검증/미실행
 
