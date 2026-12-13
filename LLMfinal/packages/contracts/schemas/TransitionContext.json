@@ -1,0 +1,143 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "activation_approved": {
+      "title": "Activation Approved",
+      "type": "boolean"
+    },
+    "actual_epoch": {
+      "minimum": 0,
+      "title": "Actual Epoch",
+      "type": "integer"
+    },
+    "actual_revision": {
+      "minimum": 0,
+      "title": "Actual Revision",
+      "type": "integer"
+    },
+    "bindings_match": {
+      "title": "Bindings Match",
+      "type": "boolean"
+    },
+    "budget_remaining": {
+      "title": "Budget Remaining",
+      "type": "boolean"
+    },
+    "drained": {
+      "title": "Drained",
+      "type": "boolean"
+    },
+    "evidence_valid": {
+      "title": "Evidence Valid",
+      "type": "boolean"
+    },
+    "expected_epoch": {
+      "minimum": 0,
+      "title": "Expected Epoch",
+      "type": "integer"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "failback_approved": {
+      "title": "Failback Approved",
+      "type": "boolean"
+    },
+    "gateway_closed": {
+      "title": "Gateway Closed",
+      "type": "boolean"
+    },
+    "manifest_valid": {
+      "title": "Manifest Valid",
+      "type": "boolean"
+    },
+    "no_orders_committed": {
+      "title": "No Orders Committed",
+      "type": "boolean"
+    },
+    "prepare_requested": {
+      "title": "Prepare Requested",
+      "type": "boolean"
+    },
+    "primary_fenced": {
+      "title": "Primary Fenced",
+      "type": "boolean"
+    },
+    "primary_open_observed": {
+      "title": "Primary Open Observed",
+      "type": "boolean"
+    },
+    "primary_stable": {
+      "title": "Primary Stable",
+      "type": "boolean"
+    },
+    "probe_passed": {
+      "title": "Probe Passed",
+      "type": "boolean"
+    },
+    "retry_requested": {
+      "title": "Retry Requested",
+      "type": "boolean"
+    },
+    "same_frozen_artifacts": {
+      "title": "Same Frozen Artifacts",
+      "type": "boolean"
+    },
+    "snapshot_frozen": {
+      "title": "Snapshot Frozen",
+      "type": "boolean"
+    },
+    "spec_valid": {
+      "title": "Spec Valid",
+      "type": "boolean"
+    },
+    "sync_exact": {
+      "title": "Sync Exact",
+      "type": "boolean"
+    },
+    "test_plan_valid": {
+      "title": "Test Plan Valid",
+      "type": "boolean"
+    },
+    "unknown_intents_resolved": {
+      "title": "Unknown Intents Resolved",
+      "type": "boolean"
+    },
+    "verification_passed": {
+      "title": "Verification Passed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "actual_revision",
+    "expected_epoch",
+    "actual_epoch",
+    "gateway_closed",
+    "primary_fenced",
+    "drained",
+    "evidence_valid",
+    "spec_valid",
+    "test_plan_valid",
+    "manifest_valid",
+    "verification_passed",
+    "activation_approved",
+    "bindings_match",
+    "probe_passed",
+    "primary_stable",
+    "prepare_requested",
+    "snapshot_frozen",
+    "sync_exact",
+    "unknown_intents_resolved",
+    "failback_approved",
+    "primary_open_observed",
+    "retry_requested",
+    "budget_remaining",
+    "same_frozen_artifacts",
+    "no_orders_committed"
+  ],
+  "title": "TransitionContext",
+  "type": "object"
+}

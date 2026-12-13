@@ -1,0 +1,6 @@
+# Explicit synthetic development profile only. Never enabled in the base profile.
+services:
+  primary:
+    environment:
+      PRIMARY_ENABLE_DEV_FAULTS: "true"
+      PRIMARY_FAULT_TOKEN: ${PRIMARY_FAULT_TOKEN:?Set a separate synthetic fault capability}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "72fd4f4e-4203-5589-9673-d022a8aa2a49",
+  "bundle_id": "34991e21-94cd-57d7-9b38-677f599df060",
+  "artifacts": [
+    {
+      "artifact_id": "be0fb8cf-72fd-5574-a618-5a0ccc90fb56",
+      "kind": "service_spec",
+      "relative_path": "service.md",
+      "media_type": "text/markdown",
+      "sha256": "2cfedb4637f358c9a8ba2b4ef5fdd020d1b6e7e3f1565b4f4d80ed3f79990ec9",
+      "bytes": 251,
+      "captured_at": "2026-11-16T00:00:00Z",
+      "catalog_version": null,
+      "trust": "untrusted"
+    },
+    {
+      "artifact_id": "0675b5bf-4d01-5e66-8265-c04ae2681c91",
+      "kind": "catalog",
+      "relative_path": "catalog.json",
+      "media_type": "application/json",
+      "sha256": "5afa5565357ce917cd011b977931f5d7442ce9bb635a76e3c1ab35502ca75c7c",
+      "bytes": 360,
+      "captured_at": "2026-11-16T00:00:00Z",
+      "catalog_version": "dev_a_v1",
+      "trust": "untrusted"
+    },
+    {
+      "artifact_id": "38f2a6b6-2553-5306-b273-6c083f5c9a4c",
+      "kind": "db_schema",
+      "relative_path": "schema.sql",
+      "media_type": "application/sql",
+      "sha256": "9752e14b4c94b7f81d1322007f0703bcaa59512247a69c334d0b16aa1f984957",
+      "bytes": 156,
+      "captured_at": "2026-11-16T00:00:00Z",
+      "catalog_version": null,
+      "trust": "untrusted"
+    }
+  ],
+  "collected_at": "2026-11-16T00:00:00Z",
+  "bundle_sha256": "6a7b170cf574584f0d3316a9456818d75f98e23b47d0e17a4c5155425dc4e33d"
+}

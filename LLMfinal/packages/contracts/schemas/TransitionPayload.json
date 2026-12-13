@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "RecoveryState": {
+      "enum": [
+        "INCIDENT_CONFIRMED",
+        "CONTEXT_READY",
+        "SPEC_READY",
+        "TESTS_READY",
+        "GENERATED",
+        "VERIFYING",
+        "REJECTED",
+        "VERIFIED",
+        "AWAITING_APPROVAL",
+        "FALLBACK_ACTIVE",
+        "PRIMARY_RECOVERED",
+        "DRAINING",
+        "SYNCING",
+        "SYNC_FAILED",
+        "RECONCILED",
+        "AWAITING_FAILBACK_APPROVAL",
+        "CLOSED",
+        "ABORTED",
+        "RECOVERY_REQUIRED"
+      ],
+      "title": "RecoveryState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "current": {
+      "$ref": "#/$defs/RecoveryState"
+    },
+    "observed_effect_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Observed Effect Sha256",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/RecoveryState"
+    }
+  },
+  "required": [
+    "current",
+    "target",
+    "reason",
+    "observed_effect_sha256"
+  ],
+  "title": "TransitionPayload",
+  "type": "object"
+}

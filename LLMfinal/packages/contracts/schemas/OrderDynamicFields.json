@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "allergy_memo": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Allergy Memo"
+    },
+    "pickup_time": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pickup Time"
+    },
+    "table_number": {
+      "anyOf": [
+        {
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Table Number"
+    }
+  },
+  "required": [
+    "pickup_time",
+    "table_number",
+    "allergy_memo"
+  ],
+  "title": "OrderDynamicFields",
+  "type": "object"
+}

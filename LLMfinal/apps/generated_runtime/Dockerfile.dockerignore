@@ -1,0 +1,23 @@
+# Closed trusted build context; never send models, credentials, runtime state or candidates.
+**
+!requirements.lock
+!apps/
+!apps/__init__.py
+!apps/generated_runtime/
+!apps/generated_runtime/__init__.py
+!apps/generated_runtime/contracts.py
+!apps/generated_runtime/worker.py
+!apps/generated_runtime/rendering.py
+!apps/generated_runtime/validation_result.py
+!apps/generated_runtime/Dockerfile
+!apps/generated_runtime/Dockerfile.dockerignore
+!apps/runner/
+!apps/runner/__init__.py
+!apps/runner/contracts.py
+!packages/
+!packages/contracts/
+!packages/contracts/*.py
+!packages/security/
+!packages/security/__init__.py
+!packages/security/policy.py
+!packages/security/html_policy.py

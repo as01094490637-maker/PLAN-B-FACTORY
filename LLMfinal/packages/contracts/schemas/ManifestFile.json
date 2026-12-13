@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bytes": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Bytes",
+      "type": "integer"
+    },
+    "path": {
+      "enum": [
+        "generated/routes.py",
+        "generated/validation.py",
+        "generated/mapping.json",
+        "generated/templates/index.html",
+        "generated/templates/checkout.html",
+        "generated/templates/confirmation.html",
+        "generated/static/generated.css"
+      ],
+      "title": "Path",
+      "type": "string"
+    },
+    "sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "sha256",
+    "bytes"
+  ],
+  "title": "ManifestFile",
+  "type": "object"
+}

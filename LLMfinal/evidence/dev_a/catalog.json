@@ -1,0 +1,19 @@
+{
+  "catalog_version": "dev_a_v1",
+  "captured_at": "2026-11-16T00:00:00Z",
+  "currency": "KRW",
+  "products": [
+    {
+      "product_id": "rice",
+      "name": "Synthetic rice",
+      "price_krw": 5000,
+      "available": true
+    },
+    {
+      "product_id": "tea",
+      "name": "Synthetic tea",
+      "price_krw": 1500,
+      "available": true
+    }
+  ]
+}

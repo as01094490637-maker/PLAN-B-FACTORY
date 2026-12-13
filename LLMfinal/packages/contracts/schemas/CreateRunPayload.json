@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "IncidentSignal": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ProbeCheck"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Checks",
+          "type": "array"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "consecutive_failures": {
+          "minimum": 0,
+          "title": "Consecutive Failures",
+          "type": "integer"
+        },
+        "detected_at": {
+          "format": "date-time",
+          "title": "Detected At",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "service": {
+          "const": "primary",
+          "title": "Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "incident_id",
+        "service",
+        "checks",
+        "consecutive_failures",
+        "confirmed",
+        "detected_at"
+      ],
+      "title": "IncidentSignal",
+      "type": "object"
+    },
+    "ProbeCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "probe": {
+          "enum": [
+            "readiness",
+            "catalog"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "maximum": 599,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        }
+      },
+      "required": [
+        "probe",
+        "ok",
+        "status",
+        "latency_ms"
+      ],
+      "title": "ProbeCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "incident": {
+      "$ref": "#/$defs/IncidentSignal"
+    }
+  },
+  "required": [
+    "incident",
+    "epoch"
+  ],
+  "title": "CreateRunPayload",
+  "type": "object"
+}

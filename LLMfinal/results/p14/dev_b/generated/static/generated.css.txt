@@ -1,0 +1,4 @@
+body { font-family: Arial, sans-serif; }
+form { margin: 20px; }
+input[type='text'], input[type='number'] { margin: 5px 0; padding: 5px; }
+button { padding: 10px 20px; margin-top: 10px; }

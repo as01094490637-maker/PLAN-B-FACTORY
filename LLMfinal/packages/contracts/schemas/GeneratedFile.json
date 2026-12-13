@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "content_utf8": {
+      "title": "Content Utf8",
+      "type": "string"
+    },
+    "path": {
+      "enum": [
+        "generated/routes.py",
+        "generated/validation.py",
+        "generated/mapping.json",
+        "generated/templates/index.html",
+        "generated/templates/checkout.html",
+        "generated/templates/confirmation.html",
+        "generated/static/generated.css"
+      ],
+      "title": "Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "content_utf8"
+  ],
+  "title": "GeneratedFile",
+  "type": "object"
+}

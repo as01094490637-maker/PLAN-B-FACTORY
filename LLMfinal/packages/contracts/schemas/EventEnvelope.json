@@ -1,0 +1,561 @@
+{
+  "$defs": {
+    "Actor": {
+      "enum": [
+        "detector",
+        "collector",
+        "planner",
+        "test_author",
+        "generator",
+        "security_verifier",
+        "test_runner",
+        "deployment_controller",
+        "sync_agent",
+        "evaluator",
+        "gateway",
+        "runner",
+        "control_plane",
+        "human"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "ApprovalEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "ACTIVATE",
+            "FALLBACK_RETURN"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "approval_id": {
+          "format": "uuid",
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "approval",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operator_id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Operator Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "approval_id",
+        "action",
+        "operator_id"
+      ],
+      "title": "ApprovalEventPayload",
+      "type": "object"
+    },
+    "ArtifactEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_type": {
+          "enum": [
+            "evidence",
+            "spec",
+            "test_plan",
+            "candidate",
+            "verification",
+            "reconciliation"
+          ],
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Candidate Id"
+        },
+        "kind": {
+          "const": "artifact",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_type",
+        "sha256",
+        "candidate_id"
+      ],
+      "title": "ArtifactEventPayload",
+      "type": "object"
+    },
+    "FailureEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "kind": {
+          "const": "failure",
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "reason",
+        "retryable"
+      ],
+      "title": "FailureEventPayload",
+      "type": "object"
+    },
+    "IncidentEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "incident",
+          "title": "Kind",
+          "type": "string"
+        },
+        "signal": {
+          "$ref": "#/$defs/IncidentSignal"
+        }
+      },
+      "required": [
+        "kind",
+        "signal"
+      ],
+      "title": "IncidentEventPayload",
+      "type": "object"
+    },
+    "IncidentSignal": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ProbeCheck"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Checks",
+          "type": "array"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "consecutive_failures": {
+          "minimum": 0,
+          "title": "Consecutive Failures",
+          "type": "integer"
+        },
+        "detected_at": {
+          "format": "date-time",
+          "title": "Detected At",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "service": {
+          "const": "primary",
+          "title": "Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "incident_id",
+        "service",
+        "checks",
+        "consecutive_failures",
+        "confirmed",
+        "detected_at"
+      ],
+      "title": "IncidentSignal",
+      "type": "object"
+    },
+    "ProbeCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "probe": {
+          "enum": [
+            "readiness",
+            "catalog"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "maximum": 599,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        }
+      },
+      "required": [
+        "probe",
+        "ok",
+        "status",
+        "latency_ms"
+      ],
+      "title": "ProbeCheck",
+      "type": "object"
+    },
+    "RecoveryState": {
+      "enum": [
+        "INCIDENT_CONFIRMED",
+        "CONTEXT_READY",
+        "SPEC_READY",
+        "TESTS_READY",
+        "GENERATED",
+        "VERIFYING",
+        "REJECTED",
+        "VERIFIED",
+        "AWAITING_APPROVAL",
+        "FALLBACK_ACTIVE",
+        "PRIMARY_RECOVERED",
+        "DRAINING",
+        "SYNCING",
+        "SYNC_FAILED",
+        "RECONCILED",
+        "AWAITING_FAILBACK_APPROVAL",
+        "CLOSED",
+        "ABORTED",
+        "RECOVERY_REQUIRED"
+      ],
+      "title": "RecoveryState",
+      "type": "string"
+    },
+    "StageEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Candidate Id"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ms"
+        },
+        "job_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Job Id"
+        },
+        "kind": {
+          "const": "stage",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_call_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Call Id"
+        },
+        "stage": {
+          "enum": [
+            "outage_injected",
+            "incident_confirmed",
+            "primary_fence_closed",
+            "evidence_ready",
+            "generation_requested",
+            "planner_started",
+            "planner_completed",
+            "test_author_started",
+            "test_author_completed",
+            "generator_started",
+            "generator_completed",
+            "candidate_verified",
+            "activation_approval_requested",
+            "activation_approval_granted",
+            "fallback_admission_opened",
+            "first_probe_order_committed",
+            "primary_readiness_stable",
+            "failback_prepared",
+            "fallback_drained",
+            "primary_intents_resolved",
+            "sync_started",
+            "sync_completed",
+            "reconciliation_completed",
+            "failback_approval_requested",
+            "failback_approval_granted",
+            "primary_admission_opened"
+          ],
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "stage",
+        "job_id",
+        "candidate_id",
+        "model_call_id",
+        "duration_ms"
+      ],
+      "title": "StageEventPayload",
+      "type": "object"
+    },
+    "StateEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Sha256"
+        },
+        "kind": {
+          "const": "state_transition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "next": {
+          "$ref": "#/$defs/RecoveryState"
+        },
+        "previous": {
+          "$ref": "#/$defs/RecoveryState"
+        },
+        "reason": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "previous",
+        "next",
+        "reason",
+        "artifact_sha256"
+      ],
+      "title": "StateEventPayload",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "$ref": "#/$defs/Actor"
+    },
+    "boot_id": {
+      "format": "uuid",
+      "title": "Boot Id",
+      "type": "string"
+    },
+    "event_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Event Hash",
+      "type": "string"
+    },
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "state_transition",
+        "incident",
+        "artifact",
+        "approval",
+        "failure",
+        "stage"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "incident_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Incident Id"
+    },
+    "monotonic_ns": {
+      "minimum": 0,
+      "title": "Monotonic Ns",
+      "type": "integer"
+    },
+    "payload": {
+      "discriminator": {
+        "mapping": {
+          "approval": "#/$defs/ApprovalEventPayload",
+          "artifact": "#/$defs/ArtifactEventPayload",
+          "failure": "#/$defs/FailureEventPayload",
+          "incident": "#/$defs/IncidentEventPayload",
+          "stage": "#/$defs/StageEventPayload",
+          "state_transition": "#/$defs/StateEventPayload"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/StateEventPayload"
+        },
+        {
+          "$ref": "#/$defs/IncidentEventPayload"
+        },
+        {
+          "$ref": "#/$defs/ArtifactEventPayload"
+        },
+        {
+          "$ref": "#/$defs/ApprovalEventPayload"
+        },
+        {
+          "$ref": "#/$defs/FailureEventPayload"
+        },
+        {
+          "$ref": "#/$defs/StageEventPayload"
+        }
+      ],
+      "title": "Payload"
+    },
+    "prev_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prev Hash",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Run Id"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "exclusiveMinimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "incident_id",
+    "event_type",
+    "actor",
+    "timestamp",
+    "boot_id",
+    "monotonic_ns",
+    "sequence",
+    "payload",
+    "prev_hash",
+    "event_hash"
+  ],
+  "title": "EventEnvelope",
+  "type": "object"
+}

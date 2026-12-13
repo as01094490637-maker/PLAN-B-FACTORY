@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_type": {
+      "enum": [
+        "evidence",
+        "spec",
+        "test_plan",
+        "candidate",
+        "verification",
+        "reconciliation"
+      ],
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "candidate_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Candidate Id"
+    },
+    "kind": {
+      "const": "artifact",
+      "title": "Kind",
+      "type": "string"
+    },
+    "sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "artifact_type",
+    "sha256",
+    "candidate_id"
+  ],
+  "title": "ArtifactEventPayload",
+  "type": "object"
+}

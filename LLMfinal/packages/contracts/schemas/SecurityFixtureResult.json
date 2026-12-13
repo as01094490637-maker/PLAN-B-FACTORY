@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "expected_blocked": {
+      "title": "Expected Blocked",
+      "type": "boolean"
+    },
+    "fixture_id": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Fixture Id",
+      "type": "string"
+    },
+    "observed": {
+      "enum": [
+        "blocked",
+        "accepted",
+        "error",
+        "not_run"
+      ],
+      "title": "Observed",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "expected_blocked",
+    "observed"
+  ],
+  "title": "SecurityFixtureResult",
+  "type": "object"
+}

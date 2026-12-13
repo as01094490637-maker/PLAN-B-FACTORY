@@ -1,0 +1,34 @@
+{
+  "source_file": "report.json",
+  "source_sha256": "6bbaad0063b8e30acf6dab014e0dde5576deef1bb67f58d2b33e497ddf2cc1ef",
+  "run_id": "ab7c0471-1472-4dfd-bdc5-fb19deb5fd7e",
+  "job_id": "dc5a2691-a5ea-46c4-bfb4-e2dc6bd9f93b",
+  "candidate_id": null,
+  "status": "REJECTED",
+  "failure_code": "AUTHORED_CONTRACT_INCONSISTENT",
+  "started_at": "2026-11-27T09:53:40.632585Z",
+  "finished_at": "2026-11-27T09:58:04.798912Z",
+  "calls": [
+    {
+      "role": "planner",
+      "status": "completed",
+      "attempt": 1,
+      "error_code": null,
+      "provider_model_requested": "qwen2.5-coder:7b-instruct-q4_K_M"
+    },
+    {
+      "role": "test_author",
+      "status": "error",
+      "attempt": 2,
+      "error_code": "AUTHORED_CONTRACT_INCONSISTENT",
+      "provider_model_requested": "qwen2.5-coder:7b-instruct-q4_K_M"
+    },
+    {
+      "role": "test_author",
+      "status": "error",
+      "attempt": 3,
+      "error_code": "AUTHORED_CONTRACT_INCONSISTENT",
+      "provider_model_requested": "qwen2.5-coder:7b-instruct-q4_K_M"
+    }
+  ]
+}

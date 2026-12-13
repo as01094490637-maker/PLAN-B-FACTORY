@@ -1,0 +1,10 @@
+from typing import Dict
+
+def validate_order(order: Dict, catalog: Dict) -> Dict:
+    errors = []
+    if not order['fields']['pickup_time']:
+        errors.append({'field': 'pickup_time', 'code': 'required_pickup_time'})
+    total = sum(item['quantity'] * catalog['products'][item['product_id']]['price_krw'] for item in order['items'])
+    if total < 5000:
+        errors.append({'field': 'total', 'code': 'min_total'})
+    return {'accepted': len(errors) == 0, 'errors': errors}

@@ -1,0 +1,19 @@
+# Build context is an allowlist of trusted primary/contracts/synthetic catalogs.
+**
+!requirements.lock
+!apps/
+!apps/__init__.py
+!apps/primary/
+!apps/primary/__init__.py
+!apps/primary/app.py
+!apps/primary/service.py
+!apps/primary/settings.py
+!apps/primary/Dockerfile
+!packages/
+!packages/contracts/
+!packages/contracts/*.py
+!evidence/
+!evidence/dev_a/
+!evidence/dev_a/catalog.json
+!evidence/dev_b/
+!evidence/dev_b/catalog.json

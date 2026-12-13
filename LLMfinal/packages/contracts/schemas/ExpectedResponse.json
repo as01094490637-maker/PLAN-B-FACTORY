@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contains_field_names": {
+      "items": {
+        "enum": [
+          "pickup_time",
+          "table_number",
+          "allergy_memo",
+          "order_ref",
+          "idempotency_key",
+          "request_digest",
+          "total_amount_krw",
+          "status",
+          "replayed",
+          "product_id",
+          "name",
+          "price_krw",
+          "available",
+          "quantity"
+        ],
+        "type": "string"
+      },
+      "maxItems": 14,
+      "title": "Contains Field Names",
+      "type": "array"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Error Code"
+    },
+    "order_count_delta": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Order Count Delta"
+    },
+    "status": {
+      "maximum": 599,
+      "minimum": 100,
+      "title": "Status",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "status",
+    "error_code",
+    "contains_field_names",
+    "order_count_delta"
+  ],
+  "title": "ExpectedResponse",
+  "type": "object"
+}

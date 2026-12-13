@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "description": "Authenticated opt-in development fault, never a shell command.",
+  "properties": {
+    "scenario": {
+      "enum": [
+        "readiness_failure",
+        "clear"
+      ],
+      "title": "Scenario",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scenario"
+  ],
+  "title": "DevFaultRequest",
+  "type": "object"
+}

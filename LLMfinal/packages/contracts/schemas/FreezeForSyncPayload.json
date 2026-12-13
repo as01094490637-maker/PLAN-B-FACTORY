@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "epoch"
+  ],
+  "title": "FreezeForSyncPayload",
+  "type": "object"
+}

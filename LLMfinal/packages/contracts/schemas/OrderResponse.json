@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "format": "uuid",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "order_ref": {
+      "format": "uuid",
+      "title": "Order Ref",
+      "type": "string"
+    },
+    "replayed": {
+      "title": "Replayed",
+      "type": "boolean"
+    },
+    "request_digest": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Digest",
+      "type": "string"
+    },
+    "status": {
+      "const": "accepted",
+      "title": "Status",
+      "type": "string"
+    },
+    "total_amount_krw": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Total Amount Krw",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "order_ref",
+    "idempotency_key",
+    "request_digest",
+    "total_amount_krw",
+    "status",
+    "replayed"
+  ],
+  "title": "OrderResponse",
+  "type": "object"
+}

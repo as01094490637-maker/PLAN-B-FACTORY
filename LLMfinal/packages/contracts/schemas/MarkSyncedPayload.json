@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "SyncReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "format": "uuid",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "format": "uuid",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "order_digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Order Digest",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "created",
+            "already_present"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "primary_order_ref": {
+          "format": "uuid",
+          "title": "Primary Order Ref",
+          "type": "string"
+        },
+        "receipt_id": {
+          "format": "uuid",
+          "title": "Receipt Id",
+          "type": "string"
+        },
+        "request_digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "receipt_id",
+        "primary_order_ref",
+        "idempotency_key",
+        "request_digest",
+        "order_digest",
+        "outcome"
+      ],
+      "title": "SyncReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "receipt": {
+      "$ref": "#/$defs/SyncReceipt"
+    }
+  },
+  "required": [
+    "receipt"
+  ],
+  "title": "MarkSyncedPayload",
+  "type": "object"
+}

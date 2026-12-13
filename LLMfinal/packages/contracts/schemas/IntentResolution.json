@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "format": "uuid",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "order_digest": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Order Digest"
+    },
+    "outcome": {
+      "enum": [
+        "COMMITTED",
+        "ABSENT",
+        "CONFLICT"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "primary_order_ref": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Primary Order Ref"
+    },
+    "request_digest": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "request_digest",
+    "outcome",
+    "primary_order_ref",
+    "order_digest"
+  ],
+  "title": "IntentResolution",
+  "type": "object"
+}

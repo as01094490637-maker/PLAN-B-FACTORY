@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "check_id": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Check Id",
+      "type": "string"
+    },
+    "file": {
+      "anyOf": [
+        {
+          "enum": [
+            "generated/routes.py",
+            "generated/validation.py",
+            "generated/mapping.json",
+            "generated/templates/index.html",
+            "generated/templates/checkout.html",
+            "generated/templates/confirmation.html",
+            "generated/static/generated.css"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "File"
+    },
+    "line": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Line"
+    },
+    "reason": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "check_id",
+    "status",
+    "file",
+    "line",
+    "reason"
+  ],
+  "title": "SecurityCheck",
+  "type": "object"
+}

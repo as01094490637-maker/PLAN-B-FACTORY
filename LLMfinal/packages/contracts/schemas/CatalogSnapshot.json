@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "CatalogProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "price_krw": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Price Krw",
+          "type": "integer"
+        },
+        "product_id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Product Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "name",
+        "price_krw",
+        "available"
+      ],
+      "title": "CatalogProduct",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "catalog_version": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "currency": {
+      "const": "KRW",
+      "title": "Currency",
+      "type": "string"
+    },
+    "products": {
+      "items": {
+        "$ref": "#/$defs/CatalogProduct"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Products",
+      "type": "array"
+    },
+    "sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "catalog_version",
+    "captured_at",
+    "currency",
+    "products",
+    "sha256"
+  ],
+  "title": "CatalogSnapshot",
+  "type": "object"
+}

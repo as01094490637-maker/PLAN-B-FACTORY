@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "CanonicalOrderRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_version": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Catalog Version",
+          "type": "string"
+        },
+        "customer_alias": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Customer Alias",
+          "type": "string"
+        },
+        "fields": {
+          "$ref": "#/$defs/OrderDynamicFields"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/OrderItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "catalog_version",
+        "items",
+        "customer_alias",
+        "fields"
+      ],
+      "title": "CanonicalOrderRequest",
+      "type": "object"
+    },
+    "OrderDynamicFields": {
+      "additionalProperties": false,
+      "properties": {
+        "allergy_memo": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allergy Memo"
+        },
+        "pickup_time": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pickup Time"
+        },
+        "table_number": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Table Number"
+        }
+      },
+      "required": [
+        "pickup_time",
+        "table_number",
+        "allergy_memo"
+      ],
+      "title": "OrderDynamicFields",
+      "type": "object"
+    },
+    "OrderItem": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 99,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity"
+      ],
+      "title": "OrderItem",
+      "type": "object"
+    },
+    "PricedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 99,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit_price_krw": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Unit Price Krw",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity",
+        "unit_price_krw"
+      ],
+      "title": "PricedItem",
+      "type": "object"
+    },
+    "StoredOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "catalog_version": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Catalog Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "format": "uuid",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "incident_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incident Id"
+        },
+        "normalized_request": {
+          "$ref": "#/$defs/CanonicalOrderRequest"
+        },
+        "order_digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Order Digest",
+          "type": "string"
+        },
+        "order_ref": {
+          "format": "uuid",
+          "title": "Order Ref",
+          "type": "string"
+        },
+        "priced_items": {
+          "items": {
+            "$ref": "#/$defs/PricedItem"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Priced Items",
+          "type": "array"
+        },
+        "request_digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Digest",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "primary",
+            "fallback"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "source_local_seq": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Local Seq"
+        },
+        "total_amount_krw": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Total Amount Krw",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "order_ref",
+        "idempotency_key",
+        "request_digest",
+        "order_digest",
+        "catalog_version",
+        "normalized_request",
+        "priced_items",
+        "total_amount_krw",
+        "created_at",
+        "source",
+        "incident_id",
+        "source_local_seq"
+      ],
+      "title": "StoredOrder",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "fallback_order_ref": {
+      "format": "uuid",
+      "title": "Fallback Order Ref",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "format": "uuid",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "order_digest": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Order Digest",
+      "type": "string"
+    },
+    "request_digest": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Digest",
+      "type": "string"
+    },
+    "source_local_seq": {
+      "exclusiveMinimum": 0,
+      "title": "Source Local Seq",
+      "type": "integer"
+    },
+    "stored_order": {
+      "$ref": "#/$defs/StoredOrder"
+    }
+  },
+  "required": [
+    "event_id",
+    "source_local_seq",
+    "fallback_order_ref",
+    "idempotency_key",
+    "request_digest",
+    "order_digest",
+    "stored_order"
+  ],
+  "title": "SyncEvent",
+  "type": "object"
+}

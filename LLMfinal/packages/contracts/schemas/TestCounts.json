@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "executed": {
+      "minimum": 0,
+      "title": "Executed",
+      "type": "integer"
+    },
+    "failed": {
+      "minimum": 0,
+      "title": "Failed",
+      "type": "integer"
+    },
+    "passed": {
+      "minimum": 0,
+      "title": "Passed",
+      "type": "integer"
+    },
+    "required": {
+      "exclusiveMinimum": 0,
+      "title": "Required",
+      "type": "integer"
+    },
+    "skipped": {
+      "minimum": 0,
+      "title": "Skipped",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "required",
+    "executed",
+    "passed",
+    "failed",
+    "skipped"
+  ],
+  "title": "TestCounts",
+  "type": "object"
+}

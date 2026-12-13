@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "format": "uuid",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "bytes": {
+      "exclusiveMinimum": 0,
+      "maximum": 1048576,
+      "title": "Bytes",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "catalog_version": {
+      "anyOf": [
+        {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Catalog Version"
+    },
+    "kind": {
+      "enum": [
+        "service_spec",
+        "catalog",
+        "db_schema",
+        "screen_sample",
+        "log_sample"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "media_type": {
+      "enum": [
+        "text/markdown",
+        "text/plain",
+        "application/json",
+        "application/sql",
+        "image/png"
+      ],
+      "title": "Media Type",
+      "type": "string"
+    },
+    "relative_path": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Relative Path",
+      "type": "string"
+    },
+    "sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "trust": {
+      "const": "untrusted",
+      "title": "Trust",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "kind",
+    "relative_path",
+    "media_type",
+    "sha256",
+    "bytes",
+    "captured_at",
+    "catalog_version",
+    "trust"
+  ],
+  "title": "EvidenceArtifact",
+  "type": "object"
+}

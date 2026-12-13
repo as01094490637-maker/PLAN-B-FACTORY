@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+      "title": "Code",
+      "type": "string"
+    },
+    "field": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Field",
+      "type": "string"
+    }
+  },
+  "required": [
+    "field",
+    "code"
+  ],
+  "title": "ValidationIssue",
+  "type": "object"
+}

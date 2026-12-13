@@ -1,0 +1,38 @@
+{
+  "source_file": "semantic_check_actual.json",
+  "source_sha256": "aa512f19a97ed3526c5a35163c946a336312ea08e33260f996da835f2bfc988d",
+  "observed_at": "2026-11-26T09:43:28.298472+00:00",
+  "source_plan_sha256": "b7395c085598496210da8a7691235ab922cd77779f0cbaf2372b2099faf6dc9f",
+  "case_id": "compact_rule_02",
+  "items": [
+    {
+      "product_id": "rice",
+      "quantity": 1
+    },
+    {
+      "product_id": "tea",
+      "quantity": 1
+    }
+  ],
+  "fields": {
+    "allergy_memo": null,
+    "pickup_time": "12:00",
+    "table_number": null
+  },
+  "expected": {
+    "contains_field_names": [],
+    "error_code": "BUSINESS_RULE_VIOLATION",
+    "order_count_delta": 0,
+    "status": 422
+  },
+  "review": {
+    "case_id": "compact_rule_02",
+    "action": "order_submit",
+    "authored_expected_status": 422,
+    "semantic_rejection": "AUTHORED_RULE_NOT_ISOLATED",
+    "total_krw": 6500,
+    "core_error": null,
+    "violated_rules": [],
+    "field_errors": []
+  }
+}

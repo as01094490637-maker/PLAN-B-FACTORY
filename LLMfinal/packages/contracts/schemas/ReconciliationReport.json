@@ -1,0 +1,175 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "checked_at": {
+      "format": "date-time",
+      "title": "Checked At",
+      "type": "string"
+    },
+    "client_ack_missing_keys": {
+      "anyOf": [
+        {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Client Ack Missing Keys"
+    },
+    "duplicate_keys": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Duplicate Keys",
+      "type": "array"
+    },
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "exact": {
+      "title": "Exact",
+      "type": "boolean"
+    },
+    "frozen_hwm": {
+      "minimum": 0,
+      "title": "Frozen Hwm",
+      "type": "integer"
+    },
+    "missing_keys": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Missing Keys",
+      "type": "array"
+    },
+    "missing_outbox_refs": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Missing Outbox Refs",
+      "type": "array"
+    },
+    "order_digest_mismatches": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Order Digest Mismatches",
+      "type": "array"
+    },
+    "orphan_outbox_refs": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Orphan Outbox Refs",
+      "type": "array"
+    },
+    "receipt_count": {
+      "minimum": 0,
+      "title": "Receipt Count",
+      "type": "integer"
+    },
+    "report_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Report Sha256",
+      "type": "string"
+    },
+    "request_digest_mismatches": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Request Digest Mismatches",
+      "type": "array"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "source_count": {
+      "minimum": 0,
+      "title": "Source Count",
+      "type": "integer"
+    },
+    "source_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "target_matched_count": {
+      "minimum": 0,
+      "title": "Target Matched Count",
+      "type": "integer"
+    },
+    "unacknowledged_committed_count": {
+      "minimum": 0,
+      "title": "Unacknowledged Committed Count",
+      "type": "integer"
+    },
+    "unexpected_receipt_keys": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Unexpected Receipt Keys",
+      "type": "array"
+    },
+    "unresolved_unknown_primary_keys": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "title": "Unresolved Unknown Primary Keys",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "epoch",
+    "frozen_hwm",
+    "source_sha256",
+    "source_count",
+    "receipt_count",
+    "target_matched_count",
+    "missing_keys",
+    "unexpected_receipt_keys",
+    "duplicate_keys",
+    "request_digest_mismatches",
+    "order_digest_mismatches",
+    "orphan_outbox_refs",
+    "missing_outbox_refs",
+    "unresolved_unknown_primary_keys",
+    "unacknowledged_committed_count",
+    "client_ack_missing_keys",
+    "exact",
+    "report_sha256",
+    "checked_at"
+  ],
+  "title": "ReconciliationReport",
+  "type": "object"
+}

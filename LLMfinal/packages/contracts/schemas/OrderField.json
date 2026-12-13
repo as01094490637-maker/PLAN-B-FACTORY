@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "format": "uuid",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "locator": {
+          "pattern": "^(?:lines:[1-9][0-9]*-[1-9][0-9]*|(?:/[^\\x00]*)?)$",
+          "title": "Locator",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "locator",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "enum_values": {
+      "anyOf": [
+        {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Enum Values"
+    },
+    "evidence_refs": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "max_length": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Max Length"
+    },
+    "name": {
+      "enum": [
+        "pickup_time",
+        "table_number",
+        "allergy_memo"
+      ],
+      "title": "Name",
+      "type": "string"
+    },
+    "required": {
+      "title": "Required",
+      "type": "boolean"
+    },
+    "value_type": {
+      "enum": [
+        "string",
+        "integer",
+        "enum",
+        "local_time"
+      ],
+      "title": "Value Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "value_type",
+    "required",
+    "enum_values",
+    "max_length",
+    "evidence_refs"
+  ],
+  "title": "OrderField",
+  "type": "object"
+}

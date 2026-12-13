@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "ArtifactBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "catalog_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Catalog Sha256",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "1.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "oracle_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Oracle Sha256",
+          "type": "string"
+        },
+        "oracle_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Oracle Version",
+          "type": "string"
+        },
+        "policy_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Policy Sha256",
+          "type": "string"
+        },
+        "runtime_image_digest": {
+          "maxLength": 71,
+          "minLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Runtime Image Digest",
+          "type": "string"
+        },
+        "spec_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Spec Sha256",
+          "type": "string"
+        },
+        "test_plan_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Test Plan Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spec_sha256",
+        "candidate_sha256",
+        "test_plan_sha256",
+        "oracle_version",
+        "oracle_sha256",
+        "runtime_image_digest",
+        "catalog_sha256",
+        "policy_sha256",
+        "contract_version"
+      ],
+      "title": "ArtifactBinding",
+      "type": "object"
+    },
+    "TestCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "executed": {
+          "minimum": 0,
+          "title": "Executed",
+          "type": "integer"
+        },
+        "failed": {
+          "minimum": 0,
+          "title": "Failed",
+          "type": "integer"
+        },
+        "passed": {
+          "minimum": 0,
+          "title": "Passed",
+          "type": "integer"
+        },
+        "required": {
+          "exclusiveMinimum": 0,
+          "title": "Required",
+          "type": "integer"
+        },
+        "skipped": {
+          "minimum": 0,
+          "title": "Skipped",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "required",
+        "executed",
+        "passed",
+        "failed",
+        "skipped"
+      ],
+      "title": "TestCounts",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_binding": {
+      "$ref": "#/$defs/ArtifactBinding"
+    },
+    "authored_tests": {
+      "$ref": "#/$defs/TestCounts"
+    },
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "completed_at": {
+      "format": "date-time",
+      "title": "Completed At",
+      "type": "string"
+    },
+    "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+    },
+    "fixed_tests": {
+      "$ref": "#/$defs/TestCounts"
+    },
+    "oracle_tests": {
+      "$ref": "#/$defs/TestCounts"
+    },
+    "report_id": {
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sandbox_profile_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sandbox Profile Sha256",
+      "type": "string"
+    },
+    "security_report_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Security Report Sha256",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "timeout": {
+      "title": "Timeout",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "report_id",
+    "run_id",
+    "candidate_id",
+    "artifact_binding",
+    "security_report_sha256",
+    "fixed_tests",
+    "authored_tests",
+    "oracle_tests",
+    "timeout",
+    "sandbox_profile_sha256",
+    "started_at",
+    "completed_at",
+    "eligible"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

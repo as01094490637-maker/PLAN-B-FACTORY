@@ -1,0 +1,19 @@
+{
+  "catalog_version": "dev_b_v1",
+  "captured_at": "2026-11-16T00:00:00Z",
+  "currency": "KRW",
+  "products": [
+    {
+      "product_id": "coffee",
+      "name": "Synthetic coffee",
+      "price_krw": 3000,
+      "available": true
+    },
+    {
+      "product_id": "cake",
+      "name": "Synthetic cake",
+      "price_krw": 4500,
+      "available": true
+    }
+  ]
+}

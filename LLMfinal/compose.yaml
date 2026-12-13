@@ -1,0 +1,76 @@
+name: plan-b-factory
+
+services:
+  postgres:
+    # Official Docker Library multi-platform manifest, not a mutable tag alone.
+    image: postgres:17@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac
+    environment:
+      POSTGRES_DB: plan_b_factory
+      POSTGRES_USER: plan_b_factory
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?Set a nonempty local PostgreSQL password}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 512m
+    pids_limit: 128
+    restart: "no"
+    networks:
+      - trusted
+
+  primary:
+    build:
+      context: .
+      dockerfile: apps/primary/Dockerfile
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      # Topology only in Phase 1; health handlers do not connect to the database.
+      PGHOST: postgres
+      PGPORT: "5432"
+    ports:
+      - "127.0.0.1:${PRIMARY_HOST_PORT:-8001}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001
+    cpus: 1.0
+    mem_limit: 256m
+    pids_limit: 64
+    restart: "no"
+    healthcheck:
+      # Process liveness only. /health/ready deliberately remains HTTP 503.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    networks:
+      - trusted
+
+volumes:
+  postgres_data:
+
+networks:
+  trusted:
+    driver: bridge
+    # Trusted primary/PostgreSQL only: loopback host consumers need port publishing.
+    # Outbound access is not blocked here; generated workers use network=none.
+    internal: false

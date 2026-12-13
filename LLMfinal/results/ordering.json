@@ -1,0 +1,40 @@
+{
+  "source_file": "actual_service_proof.json",
+  "source_sha256": "6cdfe40da9559a398207d87f35f00d31b3de46f24405bdde8464f18f022ea97b",
+  "recorded_at": "2026-11-27T22:00:33.708733+00:00",
+  "events": [
+    {
+      "at": "2026-11-27T21:59:37.477194+00:00",
+      "method": "POST",
+      "route": "/api/orders",
+      "status": 201,
+      "total_amount_krw": 5000
+    },
+    {
+      "at": "2026-11-27T21:59:44.242224+00:00",
+      "method": "POST",
+      "route": "/api/orders",
+      "status": 200,
+      "total_amount_krw": 5000
+    },
+    {
+      "at": "2026-11-27T22:00:00.123318+00:00",
+      "method": "POST",
+      "route": "/api/orders",
+      "status": 503,
+      "total_amount_krw": null
+    }
+  ],
+  "state": "CONTEXT_READY",
+  "admission": "NONE",
+  "fence": "NONE",
+  "stored_amounts_krw": [
+    5000
+  ],
+  "files": [
+    "catalog.json",
+    "manifest.json",
+    "schema.sql",
+    "service.md"
+  ]
+}

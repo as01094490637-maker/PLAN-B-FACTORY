@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Product Id",
+      "type": "string"
+    },
+    "quantity": {
+      "maximum": 99,
+      "minimum": 1,
+      "title": "Quantity",
+      "type": "integer"
+    },
+    "unit_price_krw": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Unit Price Krw",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "product_id",
+    "quantity",
+    "unit_price_krw"
+  ],
+  "title": "PricedItem",
+  "type": "object"
+}

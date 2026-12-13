@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "format": "uuid",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "locator": {
+      "pattern": "^(?:lines:[1-9][0-9]*-[1-9][0-9]*|(?:/[^\\x00]*)?)$",
+      "title": "Locator",
+      "type": "string"
+    },
+    "quote": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Quote",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "locator",
+    "quote"
+  ],
+  "title": "EvidenceRef",
+  "type": "object"
+}

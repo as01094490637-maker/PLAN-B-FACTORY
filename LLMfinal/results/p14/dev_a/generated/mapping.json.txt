@@ -1,0 +1,1 @@
+{"fields": {"items": ["pickup_time", "table_number", "allergy_memo"], "maxItems": 3}, "pages": {"index": "index", "checkout": "checkout", "confirmation": "confirmation"}, "required_fields": ["pickup_time"], "rule_ids": ["required_pickup_time", "min_total"]}

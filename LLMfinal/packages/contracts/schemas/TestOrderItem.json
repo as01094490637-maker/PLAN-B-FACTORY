@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Product Id",
+      "type": "string"
+    },
+    "quantity": {
+      "maximum": 1000,
+      "minimum": -1000,
+      "title": "Quantity",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "product_id",
+    "quantity"
+  ],
+  "title": "TestOrderItem",
+  "type": "object"
+}

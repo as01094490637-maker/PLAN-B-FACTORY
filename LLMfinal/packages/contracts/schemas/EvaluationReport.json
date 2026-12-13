@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "MetricTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ms"
+        },
+        "name": {
+          "enum": [
+            "detection",
+            "generation",
+            "human_wait",
+            "activation",
+            "restore",
+            "sync",
+            "failback"
+          ],
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "duration_ms"
+      ],
+      "title": "MetricTiming",
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "LIVE",
+        "RECORDED",
+        "FAKE"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "SecurityFixtureResult": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_blocked": {
+          "title": "Expected Blocked",
+          "type": "boolean"
+        },
+        "fixture_id": {
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Fixture Id",
+          "type": "string"
+        },
+        "observed": {
+          "enum": [
+            "blocked",
+            "accepted",
+            "error",
+            "not_run"
+          ],
+          "title": "Observed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixture_id",
+        "expected_blocked",
+        "observed"
+      ],
+      "title": "SecurityFixtureResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "condition": {
+      "enum": [
+        "S0",
+        "S1",
+        "G"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cost Usd"
+    },
+    "failure_stage": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Failure Stage"
+    },
+    "feature_passed": {
+      "minimum": 0,
+      "title": "Feature Passed",
+      "type": "integer"
+    },
+    "feature_required": {
+      "exclusiveMinimum": 0,
+      "title": "Feature Required",
+      "type": "integer"
+    },
+    "generation_attempts": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Generation Attempts",
+      "type": "integer"
+    },
+    "machine_profile_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Machine Profile Hash",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode"
+    },
+    "model_call_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "Model Call Ids",
+      "type": "array"
+    },
+    "orders_client_acked": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Orders Client Acked"
+    },
+    "orders_committed": {
+      "minimum": 0,
+      "title": "Orders Committed",
+      "type": "integer"
+    },
+    "pack_id": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Pack Id",
+      "type": "string"
+    },
+    "protocol_version": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "reconciliation_report_hash": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reconciliation Report Hash"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "security_fixture_results": {
+      "items": {
+        "$ref": "#/$defs/SecurityFixtureResult"
+      },
+      "maxItems": 200,
+      "title": "Security Fixture Results",
+      "type": "array"
+    },
+    "source_commit": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Source Commit",
+      "type": "string"
+    },
+    "success": {
+      "title": "Success",
+      "type": "boolean"
+    },
+    "timings": {
+      "items": {
+        "$ref": "#/$defs/MetricTiming"
+      },
+      "maxItems": 7,
+      "title": "Timings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "mode",
+    "protocol_version",
+    "pack_id",
+    "condition",
+    "success",
+    "failure_stage",
+    "timings",
+    "feature_passed",
+    "feature_required",
+    "generation_attempts",
+    "orders_committed",
+    "orders_client_acked",
+    "reconciliation_report_hash",
+    "security_fixture_results",
+    "model_call_ids",
+    "cost_usd",
+    "source_commit",
+    "machine_profile_hash"
+  ],
+  "title": "EvaluationReport",
+  "type": "object"
+}

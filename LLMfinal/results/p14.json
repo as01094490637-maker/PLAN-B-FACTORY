@@ -1,0 +1,111 @@
+{
+  "audit": {
+    "source_file": "p14-ab-source-audit.json",
+    "source_sha256": "c5e7d77c677da356b9a59dbdf5cb5451664484f74d8df8a64b7f09d18de2601b"
+  },
+  "conditions": {
+    "dev_a": {
+      "job_id": "20742f36-1762-46d2-957f-90724d06d659",
+      "mode": "LIVE",
+      "fresh_inference": true,
+      "model_digests": [
+        "bb739a02927ef1dd238b0fa05813c8fe1d87cc793abdfaa30349cf7265135ecf"
+      ],
+      "file_sha256": {
+        "generated/mapping.json": "07731c2d8a1c26844d4d869c0cd4f5cf652bbf10f9c10cfe76bb586a73ab00a1",
+        "generated/routes.py": "443148b27e338206440ad515b4f0c28af714eab31ef6f120315ef60e2d51986d",
+        "generated/static/generated.css": "c4725e6fe6046be58d60a79d063064d2a9984e999843a10265f0633911f1a176",
+        "generated/templates/checkout.html": "ec8516eed06a3da7292a3e988fafd70532344355a0b3e459ebaece2f6a413fe5",
+        "generated/templates/confirmation.html": "5c9431bd530a07e260b90a2cc9b38a760b01823b71a2e66c1dea2ffdf11e1734",
+        "generated/templates/index.html": "dfa65a2441704e6da7af9467d334e3ce6ef041b3307f8976c87730aadc4b5242",
+        "generated/validation.py": "2bda516a7f74a8369794ee84dd8acc5b324c656e378dbf7baafb53bf52123c82"
+      },
+      "status": "GENERATED",
+      "verification_status": "NOT_VERIFIED",
+      "reported_job_wall_ms": 243099,
+      "order_fields": [
+        "pickup_time",
+        "allergy_memo"
+      ],
+      "started_at": "2026-11-23T12:31:23.339924Z",
+      "finished_at": "2026-11-23T12:35:26.439755Z",
+      "source_file": "report.json",
+      "source_sha256": "745b72ccd9badf9f8a7b8e0b2fce1c1f90b1d11bbbf014a7aebf329c67b9db94",
+      "model": "qwen2.5-coder:7b-instruct-q3_K_M",
+      "calls": [
+        {
+          "role": "planner",
+          "status": "completed",
+          "latency_ms": 74641,
+          "input_tokens": 2239,
+          "output_tokens": 814
+        },
+        {
+          "role": "test_author",
+          "status": "completed",
+          "latency_ms": 61891,
+          "input_tokens": 2121,
+          "output_tokens": 659
+        },
+        {
+          "role": "generator",
+          "status": "completed",
+          "latency_ms": 106045,
+          "input_tokens": 2925,
+          "output_tokens": 1152
+        }
+      ]
+    },
+    "dev_b": {
+      "job_id": "956d13cc-dca1-4430-b9a0-6352d86caedd",
+      "mode": "LIVE",
+      "fresh_inference": true,
+      "model_digests": [
+        "bb739a02927ef1dd238b0fa05813c8fe1d87cc793abdfaa30349cf7265135ecf"
+      ],
+      "file_sha256": {
+        "generated/mapping.json": "2d63c7986cc6bb542a0b8b5383475fbe72a746fc0c7f146530d5ca0041a768cc",
+        "generated/routes.py": "69e98f50b241e7018281a01edb2b02ebe54b346c9e49fd34a1a013d4fd612fb3",
+        "generated/static/generated.css": "1984de385bbeb1e9ec7ff1eb239e01902936980e37e3c988d9bc6aa4a1f3ab1e",
+        "generated/templates/checkout.html": "03179ebc8f9482dd91574032ac0679c42afe88c9b046122f00b2c0e3e494d212",
+        "generated/templates/confirmation.html": "558e5d48d15b1946b0469269b40c7984714d836a54fd44f1cb6a299410092e41",
+        "generated/templates/index.html": "ab41ace7c24427f402f759f00527e2773a9f5357c58178b09ed12915c8c86f87",
+        "generated/validation.py": "dc4841d6ec8eb096df881ddc72e7b71ce7361c627f6071d542fea7612b278dd1"
+      },
+      "status": "GENERATED",
+      "verification_status": "NOT_VERIFIED",
+      "reported_job_wall_ms": 248167,
+      "order_fields": [
+        "table_number"
+      ],
+      "started_at": "2026-11-23T12:26:00.248027Z",
+      "finished_at": "2026-11-23T12:30:08.415454Z",
+      "source_file": "report.json",
+      "source_sha256": "e4e5b29ebc6fddb85a6c51534db4cebcf35455661175af8c5d814aee173d7ae4",
+      "model": "qwen2.5-coder:7b-instruct-q3_K_M",
+      "calls": [
+        {
+          "role": "planner",
+          "status": "completed",
+          "latency_ms": 78094,
+          "input_tokens": 2156,
+          "output_tokens": 835
+        },
+        {
+          "role": "test_author",
+          "status": "completed",
+          "latency_ms": 57657,
+          "input_tokens": 2152,
+          "output_tokens": 603
+        },
+        {
+          "role": "generator",
+          "status": "completed",
+          "latency_ms": 112016,
+          "input_tokens": 2958,
+          "output_tokens": 1222
+        }
+      ]
+    }
+  }
+}

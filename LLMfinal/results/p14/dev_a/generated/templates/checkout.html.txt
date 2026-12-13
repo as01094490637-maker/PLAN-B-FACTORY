@@ -1,0 +1,16 @@
+<h1>Checkout</h1>
+<form action='/checkout' method='POST'>
+    <div>
+        <label for='pickup_time'>Pickup Time:</label>
+        <input type='text' id='pickup_time' name='pickup_time' required>
+    </div>
+    <div>
+        <label for='table_number'>Table Number:</label>
+        <input type='number' id='table_number' name='table_number'>
+    </div>
+    <div>
+        <label for='allergy_memo'>Allergy Memo:</label>
+        <input type='text' id='allergy_memo' name='allergy_memo'>
+    </div>
+    <button type='submit'>Submit</button>
+</form>

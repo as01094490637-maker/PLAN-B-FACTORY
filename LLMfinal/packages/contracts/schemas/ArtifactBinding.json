@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Sha256",
+      "type": "string"
+    },
+    "catalog_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Catalog Sha256",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "1.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "oracle_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Oracle Sha256",
+      "type": "string"
+    },
+    "oracle_version": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Oracle Version",
+      "type": "string"
+    },
+    "policy_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Policy Sha256",
+      "type": "string"
+    },
+    "runtime_image_digest": {
+      "maxLength": 71,
+      "minLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Runtime Image Digest",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "test_plan_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Test Plan Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec_sha256",
+    "candidate_sha256",
+    "test_plan_sha256",
+    "oracle_version",
+    "oracle_sha256",
+    "runtime_image_digest",
+    "catalog_sha256",
+    "policy_sha256",
+    "contract_version"
+  ],
+  "title": "ArtifactBinding",
+  "type": "object"
+}

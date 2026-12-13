@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "ACTIVATE",
+        "FALLBACK_RETURN"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "approval_id": {
+      "format": "uuid",
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "approval",
+      "title": "Kind",
+      "type": "string"
+    },
+    "operator_id": {
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_]{0,47}$",
+      "title": "Operator Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "approval_id",
+    "action",
+    "operator_id"
+  ],
+  "title": "ApprovalEventPayload",
+  "type": "object"
+}

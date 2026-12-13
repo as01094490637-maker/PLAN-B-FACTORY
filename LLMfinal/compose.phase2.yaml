@@ -1,0 +1,9 @@
+# Trusted primary runtime only; base compose.yaml retains the no-credential scaffold.
+# Use together with -f compose.yaml -f compose.phase2.yaml after disposable DB bootstrap.
+services:
+  primary:
+    environment:
+      PRIMARY_DATABASE_URL: postgresql://primary_regular:${PRIMARY_DB_PASSWORD:?Set a URL-safe synthetic role password}@postgres:5432/plan_b_factory
+      PRIMARY_GATEWAY_TOKEN: ${PRIMARY_GATEWAY_TOKEN:?Set a synthetic gateway capability}
+      PRIMARY_CATALOG_PATH: /app/evidence/dev_a/catalog.json
+      PRIMARY_RULE_PROFILE: dev_a

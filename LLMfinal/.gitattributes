@@ -1,0 +1,6 @@
+# Evidence, lock files and exported schemas are byte-hashed across Windows/Linux.
+* text=auto eol=lf
+*.pdf binary
+*.pptx binary
+*.mp4 binary
+results/p14/** -text -whitespace

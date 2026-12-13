@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "description": "Phase 2 controller command; FALLBACK is deliberately unavailable.",
+  "properties": {
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "mode": {
+      "enum": [
+        "PRIMARY",
+        "NONE"
+      ],
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "epoch",
+    "mode"
+  ],
+  "title": "AdmissionRequest",
+  "type": "object"
+}

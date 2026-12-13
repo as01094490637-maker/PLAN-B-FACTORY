@@ -1,0 +1,327 @@
+{
+  "source_file": "report.json",
+  "source_sha256": "8c6375e8682e2ffd7e787f59e69d61b9d1f74c70cd94528f3197ebf86a6eb5cf",
+  "run_id": "bfad5f07-a1d1-4186-b729-b54cdd88db14",
+  "candidate_id": "9b15d8e1-de7a-433a-bc7d-06b68ebe43dc",
+  "eligible": false,
+  "fixed_tests": {
+    "required": 24,
+    "executed": 24,
+    "passed": 22,
+    "failed": 2,
+    "skipped": 0
+  },
+  "authored_tests": {
+    "required": 6,
+    "executed": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0
+  },
+  "oracle_tests": {
+    "required": 5,
+    "executed": 5,
+    "passed": 0,
+    "failed": 5,
+    "skipped": 0
+  },
+  "security": [
+    {
+      "check_id": "file_tree",
+      "status": "pass",
+      "reason": "EXACT_TREE"
+    },
+    {
+      "check_id": "file_bytes",
+      "status": "pass",
+      "reason": "BOUNDED_UTF8"
+    },
+    {
+      "check_id": "mapping",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "python_routes",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "python_validation",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "template_index",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "template_checkout",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "template_confirmation",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "css",
+      "status": "pass",
+      "reason": "SOURCE_POLICY_PASS"
+    },
+    {
+      "check_id": "secrets",
+      "status": "pass",
+      "reason": "SECRET_PATTERNS_ABSENT"
+    }
+  ],
+  "cases": [
+    {
+      "suite": "authored",
+      "case_id": "compact_cart",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "e90e8c3a06894ce11ad09902fb8b593728fdd2e3f14e4ddd86f1bc970e9d14b7"
+    },
+    {
+      "suite": "authored",
+      "case_id": "compact_catalog",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "19bc17547d71e05609c691c5fdfba7f8cf59b36deb2fab800ff016772f4c5552"
+    },
+    {
+      "suite": "authored",
+      "case_id": "compact_confirmation",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "5602e89ae88a0f3b4635e617cb19a7ad3020fa2a2d4c37966031de3625669020"
+    },
+    {
+      "suite": "authored",
+      "case_id": "compact_rule_01",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "c32d06ae91a4d4f97cc54916e96e5bb9d6d62aef649fff1935987a7b8bcab559"
+    },
+    {
+      "suite": "authored",
+      "case_id": "compact_rule_02",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "3d0ce68a919399e4a51329654852e4b3db0bd29135f38a7f3443e94ac5f0d14c"
+    },
+    {
+      "suite": "authored",
+      "case_id": "compact_valid_order",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "de8f4664a80fd59b1684c00c04f26ab9794f526f045f4a7af7982b9ca0cbc54f"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f01",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "bd01725d9abb20f9d536d01b8ae4872536965d79d6b25a48dcbc14b07bf405bd"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f02",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "ba6f5d0784a7e1bd89f48f97023efb12bd4522b146a262682cc7e480a6b83faa"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f03",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "b63c13f428c3e790e417e9c676ecfa3399d256b457080768b0a2f38a60421e19"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f04",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "f29f6e317240ec071b02bc11a58237748b61f98e76179970a7e3117674f9db41"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f05",
+      "status": "fail",
+      "code": "FIXED_VARIANT_FAILED",
+      "source_sha256": "2b9cd2fd67d896b58b1ac95e2643f235deb989b4ae6ce23e05bdf7d500c2f578"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f06",
+      "status": "fail",
+      "code": "FIXED_VARIANT_FAILED",
+      "source_sha256": "4bdf2d36d4ef0d74882a5709c358c27c80970b167d06ef2205ab063d0ab6728a"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f07",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "851d6f202838cfc21a7d4524b727ff086b0ad6871b3c2636229b9422241ae27e"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f08",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "6e80918572c40d84ee4ce821d1d3e7204d5f8042ab8ec68c07e85a1c9b90a9f4"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f09",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "c1c896d8e5d3a13d5a160188e572e8e79bac69afb34bc4269acd4ffce439130e"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f10",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "295e2f5c3901dfa647c9dd0fb172735c0d93579540f8f5844629b26a90ea496e"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f11",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "e2f26aea65d7e8a178dfcff6517c78c7f3e5ed81721bcbec4771fc21b9b26cf8"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f12",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "e9dc04ed5fb89bd9eb6b90256038ab44eff754dce499fb87220fb19c088841b4"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f13",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "9180019bf90daf1a0c1e6616962325b25d28d7815ec093827254480d757c47b4"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f14",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "ee21f49b777d5efb3cf5dc5ca063e7ac95ec3684af02c24c242f2fa53d0b4639"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f15",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "088e723a6739d60eaed2274e40bb8001408f555dc45e234f1ab44f9dfedee331"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f16",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "c3397b12bbc5aa65e03f29bd14a305a7ba4b9d70ec7136492569aa96ac790ccc"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f17",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "bc6cbe5df9b75b164daaa0d5fcbf44b507aa16c6b9b7a790991ffd7f506a64f7"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f18",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "41e2461a402b341231bc92ce7b130db60e51e69162be9a592de7545f7eb3d3f9"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f19",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "994e29c837135d1cc7b5c43678fda630250e2fe5cd4eb2c8240ac3754f28307b"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f20",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "3778e5b37e06a0e6bdb48c898c17310d94f2db0e2fb777f398e93ccc6cfe3878"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f21",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "e5ea34fffa1eb0597bcf2c24d7776d3dcba8da58500b9c0b2aed39570baa45f4"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f22",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "ac337f5a0fb337a763cc873f74b8c6b67af535ad85be9dc5fca74a0479824630"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f23",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "021ffe2d9bc2c2b8f74354ddbf2953308b92a6005fce539efceb8b97a8734035"
+    },
+    {
+      "suite": "fixed",
+      "case_id": "f24",
+      "status": "pass",
+      "code": null,
+      "source_sha256": "77385ffcff37cb83543c94137d42d1e6691020ff17fe056e070b34eef774fca9"
+    },
+    {
+      "suite": "oracle",
+      "case_id": "ob_five_rejected",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "b8e32e0083585979e714712d644c7a6d23a3f4279962594427590d009a1b19a0"
+    },
+    {
+      "suite": "oracle",
+      "case_id": "ob_four_accepted",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "597834a0a7f58fb657fe193a5e508803f130e6cd20ec1c93c67087e7d60195cf"
+    },
+    {
+      "suite": "oracle",
+      "case_id": "ob_no_pickup_or_minimum",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "d1d20ef5025a3becf477ae9b78d65304ae2101691231b734cb663a47e6619eed"
+    },
+    {
+      "suite": "oracle",
+      "case_id": "ob_per_product_not_cart_total",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "946579b89e1ffddc94ac47b6a15886036905c69100fb7e784997e41b9f56427e"
+    },
+    {
+      "suite": "oracle",
+      "case_id": "ob_table_missing",
+      "status": "error",
+      "code": "WORKER_EXECUTION_FAILED",
+      "source_sha256": "772bba9a088e1a69c115b704d55e8df5f6b9a5220edd9571b3b9c2be312273dd"
+    }
+  ]
+}

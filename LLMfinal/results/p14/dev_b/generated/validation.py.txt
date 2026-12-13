@@ -1,0 +1,11 @@
+from typing import Dict, Any
+
+def validate_order(order: Dict[str, Any], catalog: Dict[str, Any]) -> Dict[str, Any]:
+    errors = []
+    for item in order['items']:
+        product = next((p for p in catalog['products'] if p['product_id'] == item['product_id']), None)
+        if product is None:
+            errors.append({'field': 'items', 'code': 'INVALID_PRODUCT_ID'})
+        elif item['quantity'] > 4:
+            errors.append({'field': 'items', 'code': 'MAX_QUANTITY_EXCEEDED'})
+    return {'accepted': len(errors) == 0, 'errors': errors}

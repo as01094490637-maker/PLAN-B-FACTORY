@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "probe": {
+      "enum": [
+        "readiness",
+        "catalog"
+      ],
+      "title": "Probe",
+      "type": "string"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "maximum": 599,
+          "minimum": 100,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Status"
+    }
+  },
+  "required": [
+    "probe",
+    "ok",
+    "status",
+    "latency_ms"
+  ],
+  "title": "ProbeCheck",
+  "type": "object"
+}

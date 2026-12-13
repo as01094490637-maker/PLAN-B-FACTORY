@@ -1,0 +1,373 @@
+[
+  {
+    "current": "AWAITING_APPROVAL",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "AWAITING_APPROVAL",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "drained",
+      "activation_approved",
+      "bindings_match",
+      "verification_passed",
+      "probe_passed"
+    ],
+    "target": "FALLBACK_ACTIVE"
+  },
+  {
+    "current": "AWAITING_APPROVAL",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "AWAITING_FAILBACK_APPROVAL",
+    "guards": [
+      "failback_approved",
+      "bindings_match",
+      "sync_exact",
+      "unknown_intents_resolved",
+      "primary_open_observed"
+    ],
+    "target": "CLOSED"
+  },
+  {
+    "current": "AWAITING_FAILBACK_APPROVAL",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "CONTEXT_READY",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "CONTEXT_READY",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "CONTEXT_READY",
+    "guards": [
+      "spec_valid"
+    ],
+    "target": "SPEC_READY"
+  },
+  {
+    "current": "DRAINING",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "DRAINING",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "drained",
+      "snapshot_frozen"
+    ],
+    "target": "SYNCING"
+  },
+  {
+    "current": "FALLBACK_ACTIVE",
+    "guards": [
+      "primary_stable",
+      "primary_fenced"
+    ],
+    "target": "PRIMARY_RECOVERED"
+  },
+  {
+    "current": "FALLBACK_ACTIVE",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "GENERATED",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "GENERATED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "GENERATED",
+    "guards": [
+      "manifest_valid"
+    ],
+    "target": "VERIFYING"
+  },
+  {
+    "current": "INCIDENT_CONFIRMED",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "INCIDENT_CONFIRMED",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "drained",
+      "evidence_valid"
+    ],
+    "target": "CONTEXT_READY"
+  },
+  {
+    "current": "INCIDENT_CONFIRMED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "PRIMARY_RECOVERED",
+    "guards": [
+      "prepare_requested",
+      "gateway_closed"
+    ],
+    "target": "DRAINING"
+  },
+  {
+    "current": "PRIMARY_RECOVERED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "RECONCILED",
+    "guards": [
+      "gateway_closed",
+      "sync_exact"
+    ],
+    "target": "AWAITING_FAILBACK_APPROVAL"
+  },
+  {
+    "current": "RECONCILED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "RECOVERY_REQUIRED",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed",
+      "retry_requested"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "RECOVERY_REQUIRED",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "drained",
+      "evidence_valid",
+      "no_orders_committed",
+      "retry_requested"
+    ],
+    "target": "CONTEXT_READY"
+  },
+  {
+    "current": "RECOVERY_REQUIRED",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "drained",
+      "snapshot_frozen",
+      "primary_stable",
+      "same_frozen_artifacts",
+      "retry_requested"
+    ],
+    "target": "SYNCING"
+  },
+  {
+    "current": "REJECTED",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "REJECTED",
+    "guards": [
+      "budget_remaining",
+      "same_frozen_artifacts",
+      "manifest_valid"
+    ],
+    "target": "GENERATED"
+  },
+  {
+    "current": "REJECTED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "SPEC_READY",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "SPEC_READY",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "SPEC_READY",
+    "guards": [
+      "test_plan_valid"
+    ],
+    "target": "TESTS_READY"
+  },
+  {
+    "current": "SYNCING",
+    "guards": [
+      "gateway_closed",
+      "sync_exact",
+      "unknown_intents_resolved",
+      "snapshot_frozen"
+    ],
+    "target": "RECONCILED"
+  },
+  {
+    "current": "SYNCING",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "SYNCING",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "SYNC_FAILED"
+  },
+  {
+    "current": "SYNC_FAILED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "SYNC_FAILED",
+    "guards": [
+      "gateway_closed",
+      "primary_fenced",
+      "snapshot_frozen",
+      "retry_requested",
+      "same_frozen_artifacts"
+    ],
+    "target": "SYNCING"
+  },
+  {
+    "current": "TESTS_READY",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "TESTS_READY",
+    "guards": [
+      "manifest_valid"
+    ],
+    "target": "GENERATED"
+  },
+  {
+    "current": "TESTS_READY",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "VERIFIED",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "VERIFIED",
+    "guards": [
+      "verification_passed"
+    ],
+    "target": "AWAITING_APPROVAL"
+  },
+  {
+    "current": "VERIFIED",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "VERIFYING",
+    "guards": [
+      "gateway_closed",
+      "no_orders_committed"
+    ],
+    "target": "ABORTED"
+  },
+  {
+    "current": "VERIFYING",
+    "guards": [
+      "gateway_closed"
+    ],
+    "target": "RECOVERY_REQUIRED"
+  },
+  {
+    "current": "VERIFYING",
+    "guards": [],
+    "target": "REJECTED"
+  },
+  {
+    "current": "VERIFYING",
+    "guards": [
+      "verification_passed",
+      "bindings_match"
+    ],
+    "target": "VERIFIED"
+  }
+]

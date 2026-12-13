@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Candidate Id"
+    },
+    "duration_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Duration Ms"
+    },
+    "job_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Job Id"
+    },
+    "kind": {
+      "const": "stage",
+      "title": "Kind",
+      "type": "string"
+    },
+    "model_call_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Call Id"
+    },
+    "stage": {
+      "enum": [
+        "outage_injected",
+        "incident_confirmed",
+        "primary_fence_closed",
+        "evidence_ready",
+        "generation_requested",
+        "planner_started",
+        "planner_completed",
+        "test_author_started",
+        "test_author_completed",
+        "generator_started",
+        "generator_completed",
+        "candidate_verified",
+        "activation_approval_requested",
+        "activation_approval_granted",
+        "fallback_admission_opened",
+        "first_probe_order_committed",
+        "primary_readiness_stable",
+        "failback_prepared",
+        "fallback_drained",
+        "primary_intents_resolved",
+        "sync_started",
+        "sync_completed",
+        "reconciliation_completed",
+        "failback_approval_requested",
+        "failback_approval_granted",
+        "primary_admission_opened"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "stage",
+    "job_id",
+    "candidate_id",
+    "model_call_id",
+    "duration_ms"
+  ],
+  "title": "StageEventPayload",
+  "type": "object"
+}

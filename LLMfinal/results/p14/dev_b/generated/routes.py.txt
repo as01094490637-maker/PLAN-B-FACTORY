@@ -1,0 +1,11 @@
+from typing import Dict, Any
+
+def handle(request: Dict[str, Any]) -> Dict[str, Any]:
+    if request['page_id'] == 'index':
+        return {'template_id': 'index', 'context': {'catalog': request['catalog'], 'products': request['catalog']['products'], 'order': None, 'fields': request['fields'], 'errors': [], 'title': 'Food Ordering', 'message': None}}
+    elif request['page_id'] == 'checkout':
+        return {'template_id': 'checkout', 'context': {'catalog': request['catalog'], 'products': request['catalog']['products'], 'order': request['order'], 'fields': request['fields'], 'errors': [], 'title': 'Checkout', 'message': None}}
+    elif request['page_id'] == 'confirmation':
+        return {'template_id': 'confirmation', 'context': {'catalog': request['catalog'], 'products': request['catalog']['products'], 'order': request['order'], 'fields': request['fields'], 'errors': [], 'title': 'Confirmation', 'message': None}}
+    else:
+        return {'template_id': 'index', 'context': {'catalog': request['catalog'], 'products': request['catalog']['products'], 'order': None, 'fields': request['fields'], 'errors': [], 'title': 'Food Ordering', 'message': None}}

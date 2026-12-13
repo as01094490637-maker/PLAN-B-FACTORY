@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "duration_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Duration Ms"
+    },
+    "name": {
+      "enum": [
+        "detection",
+        "generation",
+        "human_wait",
+        "activation",
+        "restore",
+        "sync",
+        "failback"
+      ],
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "duration_ms"
+  ],
+  "title": "MetricTiming",
+  "type": "object"
+}

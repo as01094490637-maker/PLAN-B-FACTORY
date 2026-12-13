@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "RecoveryState": {
+      "enum": [
+        "INCIDENT_CONFIRMED",
+        "CONTEXT_READY",
+        "SPEC_READY",
+        "TESTS_READY",
+        "GENERATED",
+        "VERIFYING",
+        "REJECTED",
+        "VERIFIED",
+        "AWAITING_APPROVAL",
+        "FALLBACK_ACTIVE",
+        "PRIMARY_RECOVERED",
+        "DRAINING",
+        "SYNCING",
+        "SYNC_FAILED",
+        "RECONCILED",
+        "AWAITING_FAILBACK_APPROVAL",
+        "CLOSED",
+        "ABORTED",
+        "RECOVERY_REQUIRED"
+      ],
+      "title": "RecoveryState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_sha256": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Artifact Sha256"
+    },
+    "kind": {
+      "const": "state_transition",
+      "title": "Kind",
+      "type": "string"
+    },
+    "next": {
+      "$ref": "#/$defs/RecoveryState"
+    },
+    "previous": {
+      "$ref": "#/$defs/RecoveryState"
+    },
+    "reason": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "previous",
+    "next",
+    "reason",
+    "artifact_sha256"
+  ],
+  "title": "StateEventPayload",
+  "type": "object"
+}

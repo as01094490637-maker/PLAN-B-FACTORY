@@ -1,0 +1,78 @@
+{
+  "source_file": "results.json",
+  "source_sha256": "a70866d86b88b1706bbbf353160c9f2546825d8d4842dbf0b05a0c428da69de6",
+  "image_id": "sha256:ddd105c053f3dae45477b6a0744a804226edf82bd7aa88d5c54c7d5b63978b98",
+  "scope": "trusted runtime diagnostics",
+  "probes": [
+    {
+      "case_id": "stdin_frame",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "streams",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "inspect_guard",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "early_exit",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "identity",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "read_only",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "tmpfs",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "network",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "host_mounts",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "stdout_limit",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "stderr_limit",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "wall_timeout",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "memory_limit",
+      "passed": true,
+      "error_code": null
+    },
+    {
+      "case_id": "pids_limit",
+      "passed": true,
+      "error_code": null
+    }
+  ]
+}
