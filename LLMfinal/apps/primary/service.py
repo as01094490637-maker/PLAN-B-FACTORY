@@ -122,6 +122,17 @@ class PrimaryRepository:
                             409,
                             False,
                         )
+                    # The SQL writer accepts only a primary-shaped proposal, even
+                    # for a replay. Imported fallback rows retain their original
+                    # provenance; only this transient input is normalized.
+                    if proposed.source == "fallback":
+                        proposed = StoredOrder.model_validate_json(
+                            proposed.model_copy(update={
+                                "source": "primary", "incident_id": None,
+                                "source_local_seq": None,
+                            }).model_dump_json()
+                        )
+                        verify_stored_order(proposed)
                 else:
                     proposed = build_stored_order(request, key, self.catalog)
                     validate_primary_rules(request, self.profile, proposed.total_amount_krw)
