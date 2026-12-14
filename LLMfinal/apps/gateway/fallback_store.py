@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 from apps.gateway.store import GatewayError, GatewayStore, _utcnow
@@ -21,6 +22,7 @@ class ServingContext:
     incident_id: UUID
     epoch: int
     candidate_sha256: str
+    expires_at: datetime | None = None
 
 
 def commit_order(
@@ -40,6 +42,8 @@ def commit_order(
         store._require_started()
         with store._connect() as con:
             con.execute("BEGIN IMMEDIATE")
+            if context.expires_at is not None and context.expires_at <= datetime.now(UTC):
+                raise GatewayError("SERVING_LEASE_EXPIRED", 503, "Serving lease expired", True)
             admission = con.execute(
                 "SELECT writer_mode,epoch,active_run_id FROM admission WHERE singleton=1"
             ).fetchone()
@@ -56,6 +60,11 @@ def commit_order(
                 or json.loads(run[3]).get("candidate_sha256") != context.candidate_sha256
             ):
                 raise GatewayError("ADMISSION_CLOSED", 503, "Fallback admission is closed", True)
+            binding = json.loads(run[3])
+            if "serving_expires_at" in binding and (
+                context.expires_at is None or context.expires_at.isoformat() != binding["serving_expires_at"]
+            ):
+                raise GatewayError("SERVING_LEASE_CHANGED", 503, "Serving lease changed", True)
             old = con.execute(
                 "SELECT payload_json,request_digest FROM fallback_orders WHERE idempotency_key=?",
                 (str(key),),
@@ -104,5 +113,7 @@ def commit_order(
                  "candidate_sha256": context.candidate_sha256, "at": _utcnow()},
                 run_id=str(context.run_id), incident_id=str(context.incident_id),
             )
+            if context.expires_at is not None and context.expires_at <= datetime.now(UTC):
+                raise GatewayError("SERVING_LEASE_EXPIRED", 503, "Serving lease expired", True)
             con.commit()
             return order, False
