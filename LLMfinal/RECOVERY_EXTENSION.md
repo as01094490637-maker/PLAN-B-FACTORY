@@ -4,7 +4,7 @@ This adds real code paths for operator approval, isolated generated validation, 
 
 ## Before testing
 
-- Apply at the repository root with `python <extracted folder>/apply_recovery.py . --check`, then without `--check`.
+- Apply the extension files at their exact repository paths. Do not upload the ZIP archive or create nested duplicate folders.
 - Review `git diff` and all new files. Existing Phase 1–5 commands should still be run with the extension disabled (default).
 - From `LLMfinal`, run `uv sync --locked --all-groups`, `uv run --locked python -m pytest tests/unit tests/contract tests/adversarial -q`, `uv run --locked python -m ruff check .`, `uv run --locked python -m mypy apps packages`, `uv run --locked python scripts/export_contracts.py --check`.
 - The extension adds regression tests; the author of this patch could not execute the complete repository or PostgreSQL/Docker. Syntax parsing is not an integration test. Resolve lint/type/SQL/runtime findings before claiming completion.
@@ -39,7 +39,7 @@ uv run --locked python -m scripts.recovery_operator activate --run-id <run UUID>
 uv run --locked python -m scripts.recovery_operator sync --run-id <run UUID> --revision <current revision>
 ```
 
-The importer freezes the source, closes fallback admission, validates the snapshot, registers a durable sync session, imports each order+receipt transactionally, and compares actual persisted order payloads and source/target receipts. Retrying a partially completed sync uses the same immutable snapshot. Unresolved primary intents block reconciliation; they are not silently discarded. The original write fence remains NONE even after reconciliation (`AWAITING_FAILBACK_APPROVAL`). The separate final return approval and safe original writer reopening remain to be implemented and tested.
+The importer freezes the source, closes fallback admission, validates the snapshot, registers a durable sync session, imports each order+receipt transactionally, and compares actual persisted order payloads and source/target receipts. Retrying a partially completed sync uses the same immutable snapshot. Unresolved primary intents block reconciliation; they are not silently discarded. The original write fence remains NONE after reconciliation (`AWAITING_FAILBACK_APPROVAL`). Continue with the separate final return commands below; do not manually open the database fence or skip approval.
 
 ## Mandatory final integration evidence
 
@@ -61,3 +61,31 @@ uv run --locked python -m scripts.recovery_smoke --pack dev_a --sqlite <actual g
 ```
 
 A report that fails to activate must never be bypassed. This smoke test has not been run against a real approved LIVE candidate in the authoring environment. If an approval target expires, the same verified selection can be prepared again using the current state revision; the server rejects a different artifact binding. The sync importer additionally verifies the frozen source digest and high-water mark before sending it to PostgreSQL.
+
+
+## Final return extension (implementation candidate, not a verified release)
+
+`apps/gateway/failback.py` adds a separate, five-minute operator approval bound to the frozen snapshot, run revision, epoch, verification report and actual receipt identities. It compares the destination again before return, consumes approval and commits an intent, changes the PostgreSQL fence from NONE(e) to PRIMARY(e+1), verifies that effect, and atomically commits CLOSED and PRIMARY admission in SQLite. A lost acknowledgement or failure after the external write leaves gateway admission closed. Do not edit state tables to resume an uncertain return; inspect the recorded intent and fence manually. This is a local research prototype, not a distributed atomic transaction or production availability guarantee.
+
+`apps/primary/service.py` now sends a transient primary-shaped replay proposal for already-imported fallback orders to the existing normal writer. The original stored payload/provenance remains unchanged; the same idempotency key must not create another order.
+
+Before starting the existing local gateway, set `PBF_RECOVERY_RETURN_DSN` to the actual dedicated loopback `controller_fence` role DSN already created by the fixture initializer (not the primary regular or sync role). It is a trusted local capability; never publish it, put it in generated code, or expose it to the browser. All other recovery environment settings above are still required.
+
+After the real sync returns `AWAITING_FAILBACK_APPROVAL`, retrieve the current revision from the authenticated run-status query, then run:
+
+```powershell
+uv run --locked python -m scripts.recovery_operator prepare-return --run-id <run UUID> --revision <current revision>
+uv run --locked python -m scripts.recovery_operator return --run-id <run UUID> --approval-id <issued UUID> --revision <issued revision>
+```
+
+Expected only upon successful execution: `state=CLOSED`, `writer_mode=PRIMARY`, epoch incremented once. Check `/health/ready`, submit a new synthetic order with a fresh UUID, retry a previously imported order with its original key and body, and compare durable database rows. Failure or expiration must not be treated as success.
+
+### Verification scope
+
+```powershell
+uv run --locked python -m pytest tests/unit/test_failback_coordinator.py -q
+```
+
+This test suite uses real SQLite transactions with simulated external PostgreSQL effects. It does not run Docker or a model. The repository-root `.github/workflows/llmfinal-recovery.yml` additionally defines the regression suite, real PostgreSQL synchronization/final-return test from an explicitly synthetic starting state, and existing Docker incident/sandbox tests. The PostgreSQL script exercises the real local importer, receipts, gateway store, return controller and gateway/primary ASGI HTTP APIs, but does not activate a LIVE candidate. It requires a fresh disposable PostgreSQL database; never run it against a database containing existing orders. The workflow must actually run and pass before its results can be claimed.
+
+A complete LIVE incident-to-recovery test still requires an actual newly generated candidate passing the existing Phase 5 verification, then genuine approval, live fallback HTTP requests, synchronization and final return on that same incident. No prior failed A/B report has been changed. Browser checkout UI, unknown-commit manual resolution and crash recovery beyond fail-closed inspection remain outside this extension.
