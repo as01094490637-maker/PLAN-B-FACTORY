@@ -365,7 +365,45 @@ def create_app(
             )
 
     if recovery is not None:
-        from .recovery_runtime import ApproveRecovery, PrepareRecovery, SyncRecovery
+        from .recovery_runtime import (
+            ApproveRecovery, PrepareRecovery, SyncRecovery, _events, snapshot_digest,
+        )
+        from .failback import FailbackCoordinator, PostgresReturnFence
+
+        return_dsn = os.environ.get("PBF_RECOVERY_RETURN_DSN")
+        final_return = FailbackCoordinator(
+            recovery, PostgresReturnFence(return_dsn), primary.ready,
+            events_reader=_events, snapshot_digest=snapshot_digest,
+        ) if return_dsn else None
+
+        @app.post("/internal/recovery/prepare-return")
+        async def recovery_prepare_return(request: Request) -> JSONResponse:
+            require_recovery_operator(request)
+            if final_return is None:
+                raise GatewayError("RETURN_DISABLED", 503, "Final return is not configured")
+            try:
+                payload = SyncRecovery.model_validate_json(await _body(request))
+            except ValidationError as exc:
+                raise GatewayError("INVALID_REQUEST", 422, "Invalid return target") from exc
+            result = await run_in_threadpool(
+                recovery_call, final_return.prepare, payload.run_id, payload.expected_revision
+            )
+            return JSONResponse(result)
+
+        @app.post("/internal/recovery/return")
+        async def recovery_return(request: Request) -> JSONResponse:
+            require_recovery_operator(request)
+            if final_return is None:
+                raise GatewayError("RETURN_DISABLED", 503, "Final return is not configured")
+            try:
+                payload = ApproveRecovery.model_validate_json(await _body(request))
+            except ValidationError as exc:
+                raise GatewayError("INVALID_REQUEST", 422, "Invalid final approval") from exc
+            result = await run_in_threadpool(
+                recovery_call, final_return.complete, payload.run_id, payload.approval_id,
+                payload.expected_revision,
+            )
+            return JSONResponse(result)
 
         @app.post("/internal/recovery/prepare")
         async def recovery_prepare(request: Request) -> JSONResponse:
