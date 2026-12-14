@@ -12,7 +12,7 @@ from uuid import UUID
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=["prepare","activate","sync"])
+    parser.add_argument("action",choices=["prepare","activate","sync","prepare-return","return"])
     parser.add_argument("--port",type=int,default=18000)
     parser.add_argument("--verification-result",type=Path)
     parser.add_argument("--run-id",type=UUID)
@@ -31,7 +31,7 @@ def main() -> int:
         if args.run_id is None or args.revision is None:
             parser.error("--run-id and --revision required")
         body={"run_id":str(args.run_id),"expected_revision":args.revision}
-        if args.action=="activate":
+        if args.action in {"activate", "return"}:
             if args.approval_id is None:
                 parser.error("--approval-id required")
             body["approval_id"]=str(args.approval_id)
