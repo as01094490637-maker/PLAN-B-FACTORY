@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,14 @@ def prepare_runtime(cli: DockerCLI, output: Path) -> Path:
     cli.preflight()
     image = build_worker_image(cli, directory / "image")
     source = _directory_safe(directory / "synthetic-empty-source", create=True)
+    # This is an empty, synthetic bind mount, not a real candidate or host data.
+    # On POSIX the default 0700 directory is inaccessible to worker UID 10001.
+    # Allow traversal/read without granting write permissions; the mount is
+    # still required to be read-only and all original probes must still pass.
+    if any(source.iterdir()):
+        raise RunnerError("PROBE_SOURCE_NOT_EMPTY")
+    if os.name == "posix":
+        source.chmod(0o755)
     results = run_probes(cli, image, source, directory)
     proofs = []
     for result in results:
