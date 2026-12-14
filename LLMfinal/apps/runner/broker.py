@@ -1,4 +1,4 @@
-"""VERIFY-only execution of a registered candidate under a fixed Docker policy."""
+"""Verified candidate execution under a fixed Docker policy; serving requires separate approval."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +23,7 @@ from .contracts import (
     MAX_WORKER_SECONDS,
     MAX_WORKER_STDOUT_BYTES,
     RunnerError,
+    ServeRequest,
     VerifyRequest,
     WorkerInvocation,
     decode_json_object,
@@ -188,12 +190,17 @@ class DockerBroker:
                  *, deadline_budget: DeadlineBudget | None = None) -> None:
         self.cli, self.registry, self.image = cli, registry, image
         self._deadline_budget = deadline_budget
+        self._serving_budget: DeadlineBudget | None = None
         self._container_deadline: float | None = None
         validate_image(cli, image)
 
     def _remaining(self, candidate: RegisteredCandidate) -> float:
         remaining = float(MAX_WORKER_SECONDS)
-        if not candidate.record.diagnostic_only:
+        if self._serving_budget is not None:
+            if candidate.record.diagnostic_only:
+                raise RunnerError("SERVING_DIAGNOSTIC_FORBIDDEN")
+            remaining = min(remaining, self._serving_budget.remaining())
+        elif not candidate.record.diagnostic_only:
             if self._deadline_budget is None:
                 self._deadline_budget = DeadlineBudget.bind(candidate.record.deadline_at)
             if self._deadline_budget.utc_deadline != candidate.record.deadline_at:
@@ -283,9 +290,29 @@ class DockerBroker:
         return None, False
 
     def execute(self, selection: VerifyRequest, request: WorkerRequest) -> WorkerExecution:
+        return self._execute(selection, request, lambda: self.registry.lookup(selection))
+
+    def execute_serving(self, selection: ServeRequest, request: WorkerRequest,
+                        load_approved: Callable[[], RegisteredCandidate]) -> WorkerExecution:
+        # The trusted gateway supplies a durable approval/lease revalidation callback.
+        # Never call this with a client-selected candidate or a diagnostic fixture.
+        if self._serving_budget is not None or selection.expires_at <= datetime.now(UTC):
+            raise RunnerError("SERVING_LEASE_EXPIRED")
+        self._serving_budget = DeadlineBudget.bind(selection.expires_at)
+        try:
+            return self._execute(selection, request, load_approved)
+        finally:
+            self._serving_budget = None
+
+    def _execute(self, selection: VerifyRequest | ServeRequest, request: WorkerRequest,
+                 load_candidate: Callable[[], RegisteredCandidate]) -> WorkerExecution:
         started = time.monotonic()
         self._container_deadline = started + MAX_VERIFICATION_CONTAINER_SECONDS
-        candidate = self.registry.lookup(selection)
+        candidate = load_candidate()
+        if (candidate.record.run_id, candidate.record.job_id, candidate.record.candidate_id,
+            candidate.record.candidate_sha256) != (selection.run_id, selection.job_id,
+            selection.candidate_id, selection.candidate_sha256):
+            raise RunnerError("WORKER_SELECTION_MISMATCH")
         self._remaining(candidate)
         if candidate.security.fatal_count:
             raise RunnerError("SECURITY_GATE_FAILED")
@@ -314,7 +341,7 @@ class DockerBroker:
         if any(value in source for value in (",", "\n", "\r", "\x00")):
             raise RunnerError("CANDIDATE_MOUNT_PATH_INVALID")
         owner = uuid4().hex
-        name = "pbf-verify-" + owner
+        name = ("pbf-serve-" if isinstance(selection, ServeRequest) else "pbf-verify-") + owner
         identifier: str | None = None
         before = after = None
         command = None
@@ -377,7 +404,7 @@ class DockerBroker:
             before = self._owned(identifier, owner, timeout=self._remaining(candidate))
             inspect_sandbox(before, self.image.image_id, candidate.source, owner, identifier)
             # Re-read source bindings immediately before starting the immutable image.
-            self.registry.lookup(selection).files()
+            load_candidate().files()
             stage = "execute"
             command = self.cli.run(
                 ["start", "--attach", "--interactive", identifier],
@@ -402,7 +429,7 @@ class DockerBroker:
             payload = decode_json_object(raw[:-1], MAX_WORKER_STDOUT_BYTES - 1)
             response = WorkerResponse.model_validate_json(json.dumps(payload, allow_nan=False))
             validate_worker_response(response, request)
-            self.registry.lookup(selection).files()
+            load_candidate().files()
             self._remaining(candidate)
         except RunnerError as exc:
             error = exc.code
