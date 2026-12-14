@@ -1,13 +1,15 @@
-"""Trusted normal-order ingress. Phase 2 has no fallback or generated-code path."""
+"""Trusted normal-order ingress with opt-in, verified fallback recovery."""
 
 from __future__ import annotations
 
 import asyncio
 import json
+import os
 import secrets
 import sqlite3
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from typing import TYPE_CHECKING, TypeVar
 from uuid import UUID, uuid4
 
 import httpx
@@ -38,6 +40,11 @@ from .transport import (
     PostgresFenceObserver,
     PrimaryTransport,
 )
+
+if TYPE_CHECKING:
+    from .recovery_runtime import RecoveryRuntime
+
+T = TypeVar("T")
 
 MAX_BODY_BYTES = 131_072
 BODY_TIMEOUT_SECONDS = 5.0
@@ -121,6 +128,15 @@ def create_app(
     writer = store or GatewayStore(config.database_path)
     primary = transport or HTTPPrimaryTransport(config)
     observe_fence = fence_observer or PostgresFenceObserver(config.fence_dsn)
+    recovery: RecoveryRuntime | None = None
+    recovery_token: str | None = None
+    if os.environ.get("PBF_RECOVERY_ENABLED") == "1":
+        from .recovery_runtime import RecoveryRuntime
+
+        recovery_token = os.environ["PBF_RECOVERY_OPERATOR_TOKEN"]
+        if len(recovery_token) < 32 or recovery_token in {config.gateway_token, config.controller_token}:
+            raise ValueError("Use an independent recovery operator credential")
+        recovery = RecoveryRuntime.from_env(writer, observe_fence)
     verify_evidence = evidence_verifier
     if verify_evidence is None and config.evidence_registry_path is not None:
         from apps.control_plane.evidence import verify_registered_bundle
@@ -144,6 +160,22 @@ def create_app(
         expected = ("Bearer " + config.controller_token).encode("utf-8")
         if len(values) != 1 or not secrets.compare_digest(values[0].encode("utf-8"), expected):
             raise GatewayError("UNAUTHORIZED", 401, "Controller authorization is required")
+
+    def recovery_call(fn: Callable[..., T], *args: object) -> T:
+        try:
+            return fn(*args)
+        except GatewayError:
+            raise
+        except Exception as exc:
+            raise GatewayError("RECOVERY_OPERATION_FAILED", 503,
+                "Recovery blocked; inspect local runtime diagnostics", True) from exc
+
+    def require_recovery_operator(request: Request) -> None:
+        values = request.headers.getlist("authorization")
+        if recovery_token is None or len(values) != 1 or not secrets.compare_digest(
+            values[0].encode("utf8"), ("Bearer " + recovery_token).encode("utf8")
+        ):
+            raise GatewayError("UNAUTHORIZED", 401, "Recovery operator authorization is required")
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -209,6 +241,14 @@ def create_app(
     @app.get("/health/ready")
     def ready() -> JSONResponse:
         snapshot = writer.snapshot()
+        if recovery is not None and snapshot.mode == "FALLBACK":
+            try:
+                recovery.catalog()
+                healthy = True
+            except Exception:
+                healthy = False
+            return JSONResponse({"status":"ready" if healthy else "not_ready", "mode":snapshot.mode,
+                "epoch":snapshot.epoch}, status_code=200 if healthy else 503)
         try:
             healthy = (
                 snapshot.mode == "PRIMARY"
@@ -228,6 +268,8 @@ def create_app(
 
     @app.get("/api/catalog")
     def catalog() -> JSONResponse:
+        if recovery is not None and writer.snapshot().mode == "FALLBACK":
+            return JSONResponse(recovery_call(recovery.catalog).model_dump(mode="json"))
         try:
             result = primary.catalog()
             if result.status_code != 200 or len(result.body) > MAX_RESPONSE_BYTES:
@@ -246,6 +288,11 @@ def create_app(
             order = CanonicalOrderRequest.model_validate_json(await _body(request))
         except ValidationError as exc:
             raise GatewayError("INVALID_REQUEST", 422, "Order does not match the contract") from exc
+        if recovery is not None and writer.snapshot().mode == "FALLBACK":
+            from .recovery_runtime import order_response
+
+            saved, replayed = await run_in_threadpool(recovery_call, recovery.submit, order, key)
+            return JSONResponse(order_response(saved, replayed).model_dump(mode="json"), status_code=200 if replayed else 201)
         digest = request_digest(order)
         request_id, epoch = await run_in_threadpool(writer.begin_request, key, digest)
         outcome: Outcome = "UNKNOWN_COMMIT"
@@ -293,6 +340,12 @@ def create_app(
     @app.get("/api/orders/{order_ref}")
     def get_order(order_ref: UUID, request: Request) -> JSONResponse:
         key = _key(request)
+        if recovery is not None:
+            from .recovery_runtime import order_response
+
+            saved = recovery_call(recovery.lookup, order_ref, key)
+            if saved is not None:
+                return JSONResponse(order_response(saved, True).model_dump(mode="json"))
         try:
             result = primary.get(order_ref, key)
             if len(result.body) > MAX_RESPONSE_BYTES:
@@ -310,6 +363,43 @@ def create_app(
             return _error(
                 GatewayError("PRIMARY_UNAVAILABLE", 503, "Primary lookup is unavailable", True)
             )
+
+    if recovery is not None:
+        from .recovery_runtime import ApproveRecovery, PrepareRecovery, SyncRecovery
+
+        @app.post("/internal/recovery/prepare")
+        async def recovery_prepare(request: Request) -> JSONResponse:
+            require_recovery_operator(request)
+            assert recovery is not None
+            try:
+                payload = PrepareRecovery.model_validate_json(await _body(request))
+            except ValidationError as exc:
+                raise GatewayError("INVALID_REQUEST", 422, "Invalid recovery selection") from exc
+            result = await run_in_threadpool(recovery_call, recovery.prepare, payload)
+            return JSONResponse(result)
+
+        @app.post("/internal/recovery/activate")
+        async def recovery_activate(request: Request) -> JSONResponse:
+            require_recovery_operator(request)
+            assert recovery is not None
+            try:
+                payload = ApproveRecovery.model_validate_json(await _body(request))
+            except ValidationError as exc:
+                raise GatewayError("INVALID_REQUEST", 422, "Invalid approval target") from exc
+            result = await run_in_threadpool(recovery_call, recovery.activate, payload)
+            return JSONResponse(result)
+
+        @app.post("/internal/recovery/sync")
+        async def recovery_sync(request: Request) -> JSONResponse:
+            require_recovery_operator(request)
+            assert recovery is not None
+            try:
+                payload = SyncRecovery.model_validate_json(await _body(request))
+            except ValidationError as exc:
+                raise GatewayError("INVALID_REQUEST", 422, "Invalid sync target") from exc
+            stable = await run_in_threadpool(primary.ready)
+            result = await run_in_threadpool(recovery_call, recovery.sync, payload, stable)
+            return JSONResponse(result)
 
     @app.post("/internal/admission")
     async def admission(request: Request) -> JSONResponse:
