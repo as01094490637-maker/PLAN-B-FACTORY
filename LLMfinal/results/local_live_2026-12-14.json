@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "case": "dev_a",
+      "mode": "LIVE",
+      "status": "GENERATED",
+      "candidate_id": "c9be764f-d3fd-40ab-a667-597e6bb0c6a1",
+      "security_fatal": 5,
+      "fixed_required": 24,
+      "fixed_executed": 14,
+      "fixed_passed": 14,
+      "authored_required": 6,
+      "authored_executed": 0,
+      "oracle_required": 5,
+      "oracle_executed": 0,
+      "eligible": false
+    },
+    {
+      "case": "dev_b",
+      "mode": "LIVE",
+      "status": "GENERATED",
+      "candidate_id": "1eea1e40-a108-4710-8ab4-1554dc1f6061",
+      "security_fatal": 6,
+      "fixed_required": 24,
+      "fixed_executed": 14,
+      "fixed_passed": 14,
+      "authored_required": 6,
+      "authored_executed": 0,
+      "oracle_required": 5,
+      "oracle_executed": 0,
+      "eligible": false
+    }
+  ],
+  "model": "Qwen2.5-Coder 7B Q3",
+  "date_kst": "2026-12-14"
+}
