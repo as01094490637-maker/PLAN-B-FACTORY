@@ -94,3 +94,28 @@ jobs:
         run: uv run --locked python scripts/verify_phase3.py
       - name: Existing Docker sandbox readiness probes (not LIVE generation)
         run: uv run --locked python scripts/verify_phase5.py --prepare-runtime
+      - name: Report failed sandbox probe evidence (diagnostic only)
+        if: failure()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          receipts = sorted(Path('tmp').glob('phase5-runtime-*/readiness.json'))
+          if not receipts:
+              print('No readiness receipt was written; inspect the preceding step.')
+          for path in receipts:
+              receipt = json.loads(path.read_text(encoding='utf-8'))
+              for proof in receipt['probes']:
+                  ledger = (path.parent / proof['relative_path']).resolve()
+                  if not ledger.is_relative_to(path.parent.resolve()):
+                      print('Invalid probe evidence path')
+                      continue
+                  record = json.loads(ledger.read_text(encoding='utf-8'))
+                  evidence = record.get('evidence', {})
+                  print(json.dumps({
+                      'case_id': record.get('case_id'),
+                      'passed': record.get('passed'),
+                      'error_code': record.get('error_code'),
+                      'cleanup_complete': evidence.get('cleanup', {}).get('complete'),
+                  }, ensure_ascii=True))
+          PY
