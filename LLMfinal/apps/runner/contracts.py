@@ -10,7 +10,7 @@ from uuid import UUID
 
 from pydantic import Field, model_validator
 
-from packages.contracts.common import Hash, StrictModel, canonical_bytes
+from packages.contracts.common import Hash, StrictModel, Timestamp, canonical_bytes
 from packages.contracts.models import GENERATED_PATHS, GeneratedPath, ManifestFile, WorkerRequest
 
 MAX_INVOCATION_BYTES = 131072
@@ -46,6 +46,17 @@ class VerifyRequest(StrictModel):
     candidate_id: UUID
     candidate_sha256: Hash
     purpose: Literal["VERIFY"]
+
+
+class ServeRequest(StrictModel):
+    """Server-created serving selection, never accepted from customer JSON."""
+    run_id: UUID
+    job_id: UUID
+    candidate_id: UUID
+    candidate_sha256: Hash
+    approval_id: UUID
+    expires_at: Timestamp
+    purpose: Literal["SERVE"]
 
 
 def decode_json_object(raw: bytes, limit: int) -> dict[str, Any]:
